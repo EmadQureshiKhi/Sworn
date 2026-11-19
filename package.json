@@ -1,0 +1,27 @@
+{
+  "name": "sworn",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.7.0",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "verify": "cd scripts && tsx verify/verify.ts",
+    "reconcile": "cd scripts && tsx verify/reconcile.ts",
+    "e2e": "cd scripts && tsx e2e.ts",
+    "server": "cd apps/server && tsx --env-file-if-exists=../../.env src/index.ts",
+    "web": "pnpm --dir apps/web exec vite",
+    "build:web": "pnpm --dir apps/web exec vite build",
+    "typecheck": "tsc --noEmit -p packages/chain && tsc --noEmit -p apps/server && tsc --noEmit -p apps/agents && tsc --noEmit -p scripts && tsc --noEmit -p apps/web",
+    "test": "cd scripts && tsx fetch-registry-module.ts && cd ../contracts/sworn && cargo concordium build --out concordium-out/module.wasm.v1 && cargo test --release && cd ../../scripts && node --import tsx --test verify/unit.test.ts",
+    "publish:web": "sh scripts/publish-web.sh",
+    "eudemo": "cd scripts && tsx eudemo-status.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
