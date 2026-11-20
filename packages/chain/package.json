@@ -1,0 +1,14 @@
+{
+  "name": "@sworn/chain",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "12.1.0",
+    "@grpc/grpc-js": "1.14.7",
+    "@scure/bip39": "1.6.0"
+  }
+}
