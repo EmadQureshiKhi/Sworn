@@ -1,0 +1,38 @@
+# Private notes, research and scratch (never commit)
+/internal/
+CLAUDE.local.md
+# Coding-agent instructions stay local
+CLAUDE.md
+AGENTS.md
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.venv-art/
+target/
+dist/
+.next/
+*.log
+.DS_Store
+
+# Rust contract build output and fetched third-party modules
+contracts/*/concordium-out/
+contracts/*/dist/
+contracts/*/tests/fixtures/*.wasm.v1
+
+# Vercel project link
+.vercel/
+
+# Verifiable-build source archives (served from hosting, rebuilt by cargo concordium)
+hosting/public/source/
+
+# Local harness config and published target bundles (rebuilt by the programme console)
+.claude/
+hosting/public/targets/
+
+# Built web pages (published by scripts/publish-web.sh)
+hosting/public/assets/
+hosting/public/index.html
+hosting/public/favicon.svg
