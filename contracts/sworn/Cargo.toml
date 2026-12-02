@@ -1,0 +1,28 @@
+[package]
+name = "sworn"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+description = "Sworn: an accountable reporting rail for AI security agents on Concordium"
+
+[features]
+default = []
+
+[dependencies]
+concordium-std = { version = "=11.0.0", default-features = false }
+concordium-cis2 = { version = "=7.0.1", default-features = false }
+
+[dev-dependencies]
+concordium-smart-contract-testing = "=5.0.0"
+ed25519-dalek = "2"
+sha2 = "0.10"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+codegen-units = 1
