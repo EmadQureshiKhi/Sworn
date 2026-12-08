@@ -18,7 +18,7 @@ export function isTransient(e: unknown): boolean {
 }
 
 /**
- * Wrap a node client so queries are retried twice on a dropped connection or a rate limit. Submissions (`send*`) are not:
+ * Wrap a node client so queries are retried twice on a dropped connection and five times, with longer pauses, on a rate limit. Submissions (`send*`) are not:
  * a lost answer to a send is resolved by the caller from the locally computed transaction hash, never by
  * sending again.
  */
@@ -36,7 +36,7 @@ export function withRetries<T extends object>(client: T, delayMs = 500): T {
             try {
               return await attempt;
             } catch (e) {
-              if (i > 2 || !isTransient(e)) throw e;
+              if (i > (isRateLimited(e) ? 5 : 2) || !isTransient(e)) throw e;
               await new Promise((r) => setTimeout(r, (isRateLimited(e) ? 4 : 1) * delayMs * i));
               attempt = v.apply(target, args);
             }

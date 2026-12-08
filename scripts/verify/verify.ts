@@ -101,7 +101,6 @@ for (const [name, t] of Object.entries<any>(targets)) {
   const firstHunt = Object.values<any>(d.programmes ?? {}).filter((p) => p.target === name).map((p) => p.createTx);
   for (const tx of firstHunt) check(new Date((await waitFinal(tx)).blockTime) > new Date(f.blockTime), `${name}: anchored before its programme was created (${tx.slice(0, 12)})`);
   // The hunting agent's prompt and static rules at the commit its run log names are the ones frozen before the target existed.
-  // Rebuilt or migrated repositories can have new commit ids, so the run's recorded model request is the portable fallback.
   if (t.hunt && t.frozen_agent_commit) {
     const source = (commit: string) => {
       const r = sh('git', ['show', `${commit.replace('+dirty', '')}:apps/agents/src/hunter.ts`], root);
@@ -117,21 +116,29 @@ for (const [name, t] of Object.entries<any>(targets)) {
       const end = src.indexOf('`;', start + marker.length);
       return start >= 0 && end >= 0 ? src.slice(start + marker.length, end) : '';
     };
-    const firstHunter = sh('git', ['log', '--reverse', '--format=%H', '--', 'apps/agents/src/hunter.ts'], root).out.split('\n')[0]!;
-    const frozenCommit = source(t.frozen_agent_commit) ? t.frozen_agent_commit : firstHunter;
-    const frozenSource = source(frozenCommit);
-    const frozen = part(frozenSource);
-    check(!!frozen && part(source('HEAD')) === frozen, `${name}: the frozen hunting prompt and rules are unchanged`);
-    const frozenAt = sh('git', ['show', '-s', '--format=%cI', frozenCommit], root).out.trim();
-    check(!!frozenAt && new Date(frozenAt) < new Date(f.blockTime), `${name}: the hunting prompt and rules were frozen before the answer key was anchored`);
+    // With the development history present, the frozen commit itself is checked: same prompt and rules as today, and
+    // committed before the answer key was anchored. This public repository was rebuilt from that history, so there the
+    // commit is absent and its date cannot be checked; a rebuilt commit's date is not evidence, so none is used. What
+    // stays checkable is that the run's own recorded model requests carry the system prompt in the source today.
+    const frozenSource = source(t.frozen_agent_commit);
+    const today = source('HEAD') || readFileSync(join(root, 'apps', 'agents', 'src', 'hunter.ts'), 'utf8');
+    if (frozenSource) {
+      check(part(today) === part(frozenSource), `${name}: the hunting prompt and rules are unchanged since ${t.frozen_agent_commit}`);
+      const frozenAt = sh('git', ['show', '-s', '--format=%cI', t.frozen_agent_commit], root).out.trim();
+      check(!!frozenAt && new Date(frozenAt) < new Date(f.blockTime), `${name}: the hunting prompt and rules were frozen before the answer key was anchored`);
+    } else {
+      console.log(`  note ${name}: commit ${t.frozen_agent_commit} is in the development history, not this repository, so its date is not checked here`);
+    }
     for (const log of t.hunt.run_logs ?? []) {
       const text = await fetch(log).then((r) => (r.ok ? r.text() : '')).catch(() => '');
       const events = text ? text.split('\n').filter(Boolean).map((line) => JSON.parse(line)) : [];
       const start = events[0] ?? {};
       if (!start.agent_commit || start.agent_commit === 'unknown') continue;
       const runSource = source(start.agent_commit);
-      const request = events.find((event) => event.event === 'llm.request');
-      if (runSource || request) check(!!frozen && (runSource ? part(runSource) === frozen : request.system === system(frozenSource)), `${name}: the hunt run ${log.split('/').pop()} used the prompt and rules frozen at ${t.frozen_agent_commit.slice(0, 7)}`);
+      const requests = events.filter((event) => event.event === 'llm.request');
+      if (runSource) check(part(runSource) === part(today), `${name}: the hunt run ${log.split('/').pop()} used the prompt and rules in the source today`);
+      // A run stopped before its first model request (the first programme 9 log) has no prompt to compare.
+      else if (requests.length) check(requests.every((r) => r.system === system(today)), `${name}: every model request in the hunt run ${log.split('/').pop()} carries the system prompt in the source today`);
       check(new Date(start.at) > new Date(f.blockTime), `${name}: that run started after the answer key was anchored`);
     }
   }
