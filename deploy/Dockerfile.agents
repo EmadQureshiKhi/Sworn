@@ -1,0 +1,20 @@
+# The agents' public A2A endpoints (apps/agents/src/a2a.ts). This image holds no keys: it reads the chain and has
+# Sworn's facilitator verify and settle payments that the payer signed.
+FROM node:22.22.1-bookworm-slim
+ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true
+RUN corepack enable && corepack prepare pnpm@10.7.0 --activate
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/chain/package.json packages/chain/
+COPY apps/agents/package.json apps/agents/
+RUN pnpm install --frozen-lockfile --filter @sworn/agents... --filter sworn
+COPY packages/chain packages/chain
+COPY apps/agents apps/agents
+COPY contracts/sworn/schema contracts/sworn/schema
+COPY deployments deployments
+COPY hosting/public/agents hosting/public/agents
+ENV NODE_ENV=production PORT=4600
+EXPOSE 4600
+USER node
+WORKDIR /app/apps/agents
+CMD ["node", "--import", "tsx", "src/a2a.ts"]
