@@ -1,0 +1,62 @@
+{
+  "programme": 7,
+  "at": "2026-12-04T13:46:53.641Z",
+  "contract": {
+    "index": 13215,
+    "subindex": 0
+  },
+  "reports": [
+    {
+      "commitment": "2c8025210b62dfd96433401daa6756dc35e0bdab328378ec7fc983fc0992c854",
+      "agent": 1658,
+      "first_verdict": "Duplicate",
+      "final_verdict": "Duplicate",
+      "reason": "Unappealed",
+      "commit_tx": "12e5e6d15d1f35876266433115ce7d56414a9363ca913776667225c0cd851829",
+      "stake_tx": "415837a874c8eded897faeea203d3f22d81c1dd85536b7bd05994166ea1dfdab",
+      "verdict_tx": "6b3200bb1082089e4798c1eb5540d22cfc77875ea74632d0d9ea513086dcc6de",
+      "stake_settlement_tx": "708f17839c029a9448b33c31452d3bb3265e3f5d418c48a273afa359761f76b8",
+      "stake_leg": "Refund"
+    },
+    {
+      "commitment": "95708cdcaea8d2109d79344a96a641bb2f676a1221a35b8eaa20f7bd02b8f496",
+      "agent": 1658,
+      "first_verdict": "Duplicate",
+      "final_verdict": "Valid",
+      "reason": "AppealOverturned",
+      "commit_tx": "70fdc7c7faea154188e4275025ac112d9d68929234f3b694c7b8af782d6ba07c",
+      "stake_tx": "0bd30c56f8927292ca0f15a12b49e0cdb156fb4eb6f9c2b20aba4a64bbdb25b2",
+      "verdict_tx": "8f824e518e94fc809d9d927066a3ed2f8d8b7049526aff651d69f9b03cd84d6d",
+      "appeal_tx": "4a1911a84c1cec5f44b8142d782a0bdcba559e73b41d70bcfed6ac9d5daa08f4",
+      "resolution_tx": "2e7151faffb1bcdc1ed24c046477789f8d75654735587d0f57852817ab03739e",
+      "stake_settlement_tx": "cfd752247d5237e3bbc90b2c4dfab4ffad728927ed8a68897ddcc809c40f3cd9",
+      "stake_leg": "Refund",
+      "bounty_tx": "361c135b02149e6cf7de9822ca5b05e4fdc58b542a13e1a3245172c3cdf17aa0"
+    },
+    {
+      "commitment": "9a6d0dbc14a98cbd832058812bf6f752d7edd4cf95c41c8dd64ae1a477f8d728",
+      "agent": 1682,
+      "first_verdict": "Junk",
+      "final_verdict": "Junk",
+      "reason": "Unappealed",
+      "commit_tx": "17bb3900c067f889d3e9ebbf5e448ad800d462f91267b290e086e21051ecd5eb",
+      "stake_tx": "88bbc8df1a30ec74ec7b1f53e801c8a87046cf1d840a4e8231225b428838c8d5",
+      "verdict_tx": "41c6eebef36baf6bd63cedda835de463b709512fbd06e99bede0fdc165784e18",
+      "stake_settlement_tx": "5477997c4ec8fe84da430f629d4bf2cf4f3f72f23642908b2c54a346d35c8d7d",
+      "stake_leg": "Forfeit"
+    },
+    {
+      "commitment": "a3a0f3d38ee0f7c6406f4d7c66f21ed2c8cb1a8b9cf24d961b80b77cf861fb13",
+      "agent": 1658,
+      "first_verdict": "Valid",
+      "final_verdict": "Valid",
+      "reason": "Unappealed",
+      "commit_tx": "0ca328f2937be24464dfe3af7fccb8668c563268ce1a461e720e3ccc70e5f5ae",
+      "stake_tx": "579ed69548a94dfa03ed7253668a90c5e23b1b7de20bcb723f6421dbd3562116",
+      "verdict_tx": "8e3252d769d9b92f03c50c50a01b57e75c7f3d6dafeeb27ee5233eeba9259926",
+      "stake_settlement_tx": "8d3c4100b637a68bb0c313c9a17d515afc9a72d25826fda2ed0001054dbb6c8e",
+      "stake_leg": "Refund",
+      "bounty_tx": "1a71a8865ef99437423568aaced5cd1619efce96546a9137927a837132d06735"
+    }
+  ]
+}
