@@ -1,0 +1,25 @@
+{
+  "programme": 12,
+  "contract_version": "v2",
+  "at": "2026-12-07T00:38:58.573Z",
+  "scenarios": {
+    "asserted": {
+      "commitment": "9eb2cb1ea54ec90668b4df097409d27b14872bb11fbdcb18424d361105ab2c0e",
+      "verdict_tx": "8700d13a8437c4498abf978708a897fea652c5f4f282adf8203a4f50b23188db",
+      "bounty_tx": "26bcd341feb1e0fcda070d6034f4c9cbcc075fdcd7f9fff1d9de3b855ec7ee89",
+      "assert": "a95b5ec371a515a4d663f8b736e9892d98e96e3581a44703de552146b2e8bced",
+      "asserted_by": "2zd3T3QEx9hSEWmLwe4zJSv7Ak6bPMXaJfKKyTSuc4QcmDP1ne",
+      "settled_tx": "26bcd341feb1e0fcda070d6034f4c9cbcc075fdcd7f9fff1d9de3b855ec7ee89",
+      "keeper": {
+        "finalize": "2f951cdeb9b660fe49ec976a4e4949efa2f5c577a85922c82a7facf1f5e3deff",
+        "settleAsserted": "9f928437d6b3b39566d7c1cda213571e9962a03d0f747d5bda70f7b91e3c6d25"
+      }
+    }
+  },
+  "programme_counters": {
+    "missed_triage": "0",
+    "arbiter_lapses": "0",
+    "declined": "0",
+    "defaults": "0"
+  }
+}

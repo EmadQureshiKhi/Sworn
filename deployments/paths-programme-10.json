@@ -1,0 +1,104 @@
+{
+  "programme": 10,
+  "contract_version": "v2",
+  "at": "2026-12-07T00:28:04.192Z",
+  "scenarios": {
+    "upheld": {
+      "commitment": "6f274c978098e981e296690236e0ed114f7f5a70ef3a5375615b13d80ba72042",
+      "verdict": "Junk",
+      "reason": "AppealUpheld",
+      "stake_leg": "Forfeit",
+      "bond_locked": "25000000",
+      "commit_tx": "5a4c120261fa58f7e10f53c7d2e154d3a63c1a74a2f1d26b8e887ef82690e6dc",
+      "verdict_tx": "1cff8ea0534b624a882c1146daa9501ff59f6b3c87cf5a0bd0792412a20571c2",
+      "appeal_tx": "1b94f5764cb9675fa22804d304a310f418c6e38d53b7c54e85c288084c6197e7",
+      "resolution_tx": "37d01fc29c7a556a0531dae6c187e423f243a0188c6d4105aeb4ffa1d56d402a",
+      "stake_settlement_tx": "87fc6efe139bd929ca345646d7e1f20cf1aeec9b058c309f3667b4c4c171674b",
+      "bounty": null
+    },
+    "silent": {
+      "commitment": "df2b7259d2de4432cb0e484734d97cf2ff37276cec97b39f4874e9ecfe2acdb9",
+      "verdict": "Junk",
+      "reason": "AppealExpired",
+      "stake_leg": "Forfeit",
+      "bond_locked": "25000000",
+      "commit_tx": "8ba9a55ed554495f919989864a340b2a14e74a7800c1fa211c9bc174e87826a0",
+      "verdict_tx": "2196b50b557d984cf2a3374823d97c8d400064ff3018b1616f488174be24e9a0",
+      "appeal_tx": "6e039aea7a4207cef229c11c5f1b5e018aecadfdd69f9831a055a28002ea77af",
+      "keeper": {
+        "expireAppeal": "d255f867b5c09a581edd494af6c57b4d87be5168f25f9d3dce52e5f42c2c49a1"
+      },
+      "stake_settlement_tx": "65b2a96d3ef8bbc35b1d3170193293f7277335ecb4f7057c2cff2870529798fd",
+      "bounty": null
+    },
+    "read": {
+      "commitment": "c3137b3c199220e116a8f038d0e29775fb95e6e89a1a886cb2d919c8484a0ccf",
+      "verdict": "undefined",
+      "reason": "TriageExpired",
+      "stake_leg": "Refund",
+      "bond_locked": "25000000",
+      "commit_tx": "203f51ba55169505da5018b75fae1d312c6c5e195dbc9a61395bd4e6b7d10878",
+      "keeper": {
+        "expireTriage": "a36fe3afad9c4c9810e920fe606575111ed15101ee5be6827fc994883d0b5470"
+      },
+      "stake_settlement_tx": "7c3f7dd1c307c1ad1003d119d2b13ca8e13d8025ef3928ad46728739d833ff63",
+      "bounty": null
+    },
+    "declined": {
+      "commitment": "5b510cc0b1472556daa46728ba0574550cb6b892e48c52dd423bb26ce6d1b5e2",
+      "verdict": "undefined",
+      "reason": "Declined",
+      "stake_leg": "Refund",
+      "bond_locked": "0",
+      "commit_tx": "7e18bf7d180b417e11579b38ef16abe78455c66dc0b16fed6b680f39559c003c",
+      "verdict_tx": "a108fa3a9c15f2f3715aeb17d8626a5b8a21a8d7de09947d3267a132929a1587",
+      "stake_settlement_tx": "c80bc211fdcaec3448154f6f4ef6ec22544d3dfa400f336af953dc81a620b9bc",
+      "bounty": null
+    },
+    "lapsed": {
+      "commitment": "041a22a3840a697c6bd9b9b7c2e7c4fbbfc1b98879f9b4cb6ec84267a9def33a",
+      "verdict": "Valid",
+      "reason": "Unappealed",
+      "stake_leg": "Refund",
+      "bond_locked": "25000000",
+      "commit_tx": "8738c9677ec8cda907ae58bbf7558b8f4c81e3b1749ca8cd2ca33f7246e54973",
+      "verdict_tx": "ef2d6f9be880a1d9b42703553c3e2a11552619be78680c9523046ad772dae519",
+      "keeper": {
+        "finalize": "e16dad724afef75bc7e7ccbbf217f2b1e6c58ef17e2fb47a9c34651c34be520c",
+        "releaseCollateral": "810c58b088adeb18cd7038b773d56038abd331cc7288c602c217a0d2c130f5e0"
+      },
+      "stake_settlement_tx": "ab161a64e3bae54ba23d497352e4c873117916b0da0eebe38b25bfc253cd82d2",
+      "bounty": {
+        "settled_tx": null,
+        "collateral_paid": false,
+        "lapsed": true
+      }
+    },
+    "paid_and_collateral": {
+      "commitment": "6f71d8105ee9825977dabac7e070236d27918d94adecc8fe54a32119577bde1f",
+      "verdict": "Valid",
+      "reason": "Unappealed",
+      "stake_leg": "Refund",
+      "bond_locked": "25000000",
+      "commit_tx": "041dcfa28acffcc3162b96ea53e28232ac21ad56a73cd11830ac9377bf246576",
+      "verdict_tx": "d32c369c0318f0914bfeb540d62cc6bbce4cdc40a590cc5d3a0167aa30dcf1e1",
+      "keeper": {
+        "finalize": "7102addebb718eb530f58ec7a95ab54972e4a66be5115b8d7cfd0a7724907488",
+        "claimCollateral": "db998191895002c2801e3826dee9944a7d98a7d51f7ead6a62c4ddcfe54ff0e6"
+      },
+      "stake_settlement_tx": "51e5c7b30176f0da4df7588d26162cd3dcb67a9e2aa38397e84e511328f1cb45",
+      "bounty": {
+        "settled_tx": null,
+        "collateral_paid": true,
+        "lapsed": false
+      },
+      "note": "Found by this run and fixed: the payout window (2 minutes) ended before the paying agent asserted its payment (3-minute grace), so the keeper claimed the collateral although the bounty had been paid. The payer now asserts at once and the keeper never claims collateral over a final payment."
+    }
+  },
+  "programme_counters": {
+    "missed_triage": "1",
+    "arbiter_lapses": "1",
+    "declined": "1",
+    "defaults": "1"
+  }
+}
