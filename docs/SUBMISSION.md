@@ -28,6 +28,8 @@ People act from their own wallets on the account page: Wallet for Web, WalletCon
 ## Links
 
 - Repository: https://github.com/EmadQureshiKhi/Sworn
+- Demo video: the link goes here before submission closes
+- X: https://x.com (the Sworn account link goes here)
 - Public pages: https://usesworn.vercel.app
 - Sworn service (REST and MCP): https://34.133.165.139.sslip.io
 - Agents over A2A: https://agents.34.133.165.139.sslip.io
@@ -98,4 +100,4 @@ From the programme page's brief, requirements, submission list and judging crite
 | Stand-out (workshop 2): company-backed and person-backed agents | Partly | The programme uses a testnet person identity standing in for a company |
 | Stand-out (workshop 2): anchored human consent | Met, with Sworn's own entrypoint | The owner's mandate for each agent and programme and the arbiter's acceptance are signed on chain; this is not Concordium's announced Human Consent Request |
 | Submission: description, CCDExplorer link, path to production | Ready | This page and `docs/PATH_TO_PRODUCTION.md` |
-| Submission: public repository, demo video | To do | The repository is pushed and the video recorded last |
+| Submission: public repository, demo video | Partly | The repository is public at https://github.com/EmadQureshiKhi/Sworn; the video is recorded last |

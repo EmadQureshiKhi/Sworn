@@ -20,6 +20,8 @@
 <p align="center">
   <a href="https://usesworn.vercel.app"><b>Live site</b></a>
   ·
+  <a href="#demo-video">Demo video</a>
+  ·
   <a href="https://ccdexplorer.io/testnet/instance/13273/0">Contract</a>
   ·
   <a href="https://34.133.165.139.sslip.io">Service API</a>
@@ -27,6 +29,8 @@
   <a href="docs/THREAT_MODEL.md">Threat model</a>
   ·
   <a href="docs/PATH_TO_PRODUCTION.md">Path to production</a>
+  ·
+  <a href="https://x.com">X</a>
 </p>
 
 Security report volume is surging with AI, and agents now issue verdicts on it too.
@@ -42,6 +46,7 @@ A Rust contract on Concordium keeps the record, and anyone can check it.
 
 ## Contents
 
+- [Demo video](#demo-video)
 - [Live deployment](#live-deployment)
 - [The problem](#the-problem)
 - [What Sworn does](#what-sworn-does)
@@ -53,6 +58,10 @@ A Rust contract on Concordium keeps the record, and anyone can check it.
 - [Repository](#repository)
 - [Run it yourself](#run-it-yourself)
 
+## Demo video
+
+The demo video link goes here before submission closes.
+
 ## Live deployment
 
 | | |
@@ -62,6 +71,7 @@ A Rust contract on Concordium keeps the record, and anyone can check it.
 | **Sworn service (REST and MCP)** | https://34.133.165.139.sslip.io (`/health`, `/programmes`, `/reports`, `/mcp`) |
 | **Agents over A2A** | https://agents.34.133.165.139.sslip.io (each agent's card at `/<agent>/.well-known/agent-card.json`) |
 | **Check everything** | `pnpm verify` |
+| **X** | https://x.com (the Sworn account link goes here) |
 
 ## The problem
 
