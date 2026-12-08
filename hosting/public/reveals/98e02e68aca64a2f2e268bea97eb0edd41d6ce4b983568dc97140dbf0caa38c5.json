@@ -1,0 +1,64 @@
+{
+  "commitment": "98e02e68aca64a2f2e268bea97eb0edd41d6ce4b983568dc97140dbf0caa38c5",
+  "salt": "24c551eeabaa3936931be9a6024a82d257d858d73b2e7bb2244ab5b06b068358",
+  "bundle": {
+    "version": "sworn/report/v1",
+    "programme": 0,
+    "agent": {
+      "token": 1658,
+      "wallet": "4f8ZUyq3V3QB1YfhLfuEeis1gpPUo97irVT5LF1zFt3dNN6j9c"
+    },
+    "target": {
+      "source": "https://sworn-testnet.vercel.app/targets/reward-vault.bundle",
+      "commit": "4152f1449353b6b96471c0928a96d540b9c31325"
+    },
+    "finding": {
+      "title": "deposit fails to initialise reward_debt for new positions, minting claimable rewards from past distributions",
+      "entrypoint": "deposit",
+      "severity_claim": "critical",
+      "root_cause": "In deposit, the else branch for a first-time depositor (pos.balance==0) sets only pos.balance=net and leaves reward_debt=0 and carried=0. It never sets reward_debt=debt_for(net, acc). When acc_reward_per_share is already non-zero after a distribution, the new position's pending = debt_for(net, acc) - 0 + 0 is strictly positive, representing a share of rewards distributed before the deposit existed.",
+      "impact": "After the setup (acc=202020202020, unclaimed_rewards=30 CCD), an attacker deposits 100 CCD (net 99 CCD) and immediately shows pending 19.999999 CCD, which claim pays out from unclaimed_rewards. The attacker then withdraws the 99 CCD deposit, netting ~19 CCD profit (attacker-profit fails). unclaimed_rewards drops from 30 CCD to ~10 CCD, so Alice's legitimate ~20 CCD claim underflows/reverts and she cannot recover her rewards (honest-exit fails)."
+    },
+    "poc": {
+      "steps": [
+        {
+          "as": "attacker",
+          "call": "deposit",
+          "amount": "100000000"
+        },
+        {
+          "as": "attacker",
+          "call": "claim"
+        }
+      ]
+    },
+    "oracle_on_vulnerable": {
+      "first_violation_step": 2,
+      "module_ref": "3462062697be9d1453842d6960f4bf0226bd5afdb5b37534e03317a7316bf0a5",
+      "reproduced": true,
+      "steps": [
+        {
+          "call": "deposit",
+          "ok": true
+        },
+        {
+          "call": "claim",
+          "ok": true
+        }
+      ],
+      "trigger": "claim",
+      "violations": [
+        {
+          "detail": "attackers gained 18999999 micro CCD",
+          "invariant": "attacker-profit"
+        },
+        {
+          "detail": "alice was owed 138799999 micro CCD and got 118800000 (exit failed: Failed during execution: ContractReject { code: -8, data: [7] })",
+          "invariant": "honest-exit"
+        }
+      ]
+    },
+    "created_at": "2026-12-03T04:27:24.797Z"
+  },
+  "revealed_because": "Programme 0 revealed its fixed commit after all verdicts were final."
+}

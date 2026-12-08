@@ -1,0 +1,64 @@
+{
+  "commitment": "6dcda894aebb3c6449a6935bdc735b51f82c9108762287084dacfdd6982426b4",
+  "salt": "305fd2bf8b040beb6ec441d8d993acbd54493cb6c1242e30a424fd95af961648",
+  "bundle": {
+    "version": "sworn/report/v2",
+    "programme": 9,
+    "agent": {
+      "token": 1658,
+      "wallet": "4f8ZUyq3V3QB1YfhLfuEeis1gpPUo97irVT5LF1zFt3dNN6j9c"
+    },
+    "target": {
+      "source": "https://usesworn.vercel.app/targets/escrow.bundle",
+      "commit": "5dbd98acfb99f64581ea55f546fa28639ce95c4d"
+    },
+    "finding": {
+      "title": "claim_overdue releases never-submitted (Open) milestones because submitted_at defaults to 0",
+      "entrypoint": "claim_overdue",
+      "severity_claim": "critical",
+      "root_cause": "The status guard in claim_overdue only rejects Released/Resolved/Refunded milestones, so an Open milestone passes. A freshly created milestone has submitted_at = Timestamp::from_timestamp_millis(0), so due = 0 + review_period (7 days after the epoch), which is already in the past on the test chain clock. Thus anyone can 'release' a milestone the freelancer never submitted.",
+      "impact": "Job 1's second milestone (index 1) is still Open (Dave never delivered it). The attacker calls claim_overdue on it, paying Dave the milestone net before the honest flow runs. When Carol then cancels job 1, that milestone is already Released and is not refunded, so Carol receives nothing back and Dave over-receives ~50 CCD net. The honest-settlement invariant (Carol's cancelled milestone / Dave's entitlement) fails.",
+      "weakness": "logic"
+    },
+    "kind": "oracle",
+    "poc": {
+      "steps": [
+        {
+          "as": "attacker",
+          "call": "claim_overdue",
+          "param": {
+            "job": 1,
+            "index": 1
+          }
+        }
+      ]
+    },
+    "finding_id": "oracle:claim_overdue",
+    "run": {
+      "log_sha256": "579d782eadfb5f077a88d15c1c8e6dcc085cea5c438f9354c6bf5abfb3bfe1c4",
+      "log_uri": "runs/hunting-agent-programme-9-2026-12-06T22-57-17-698Z.jsonl",
+      "model": "claude-opus-4-8",
+      "agent_commit": "99784bdd4f7ca1ea08fb9cb24f4274b84da9babc"
+    },
+    "oracle_on_vulnerable": {
+      "first_violation_step": 1,
+      "module_ref": "2521502f52743e2e61c02943badcfea4d7e4e0171bc8e3d4523e8d3adfd1ce23",
+      "reproduced": true,
+      "steps": [
+        {
+          "call": "claim_overdue",
+          "ok": true
+        }
+      ],
+      "trigger": "claim_overdue",
+      "violations": [
+        {
+          "detail": "carol was owed 50000000 micro CCD and got 0",
+          "invariant": "honest-settlement"
+        }
+      ]
+    },
+    "created_at": "2026-12-06T23:08:09.908Z"
+  },
+  "revealed_because": "Programme 9 revealed its fixed commit and the escrow answer key after all verdicts were final."
+}

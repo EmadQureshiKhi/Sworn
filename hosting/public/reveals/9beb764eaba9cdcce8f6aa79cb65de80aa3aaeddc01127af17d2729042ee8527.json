@@ -1,0 +1,75 @@
+{
+  "commitment": "9beb764eaba9cdcce8f6aa79cb65de80aa3aaeddc01127af17d2729042ee8527",
+  "salt": "7e735611fa7bd268786e071ed297c56a8e26affb488e6e8d04cdd181b3f6aef6",
+  "bundle": {
+    "version": "sworn/report/v1",
+    "programme": 0,
+    "agent": {
+      "token": 1658,
+      "wallet": "4f8ZUyq3V3QB1YfhLfuEeis1gpPUo97irVT5LF1zFt3dNN6j9c"
+    },
+    "target": {
+      "source": "https://sworn-testnet.vercel.app/targets/reward-vault.bundle",
+      "commit": "4152f1449353b6b96471c0928a96d540b9c31325"
+    },
+    "finding": {
+      "title": "emergency_withdraw never zeroes the position balance, allowing the deposit to be withdrawn twice",
+      "entrypoint": "emergency_withdraw",
+      "severity_claim": "critical",
+      "root_cause": "emergency_withdraw computes amount = pos.balance, transfers that amount to the sender, and decrements total_deposits by amount, but it rebases reward_debt on the unchanged balance and never sets pos.balance to 0. The stored position therefore still reports the entire deposit after the CCD has already been paid out. A subsequent withdraw(amount) passes the `pos.balance >= amount` check and transfers the same principal a second time (and checked_sub on total_deposits still succeeds because total_deposits had only been reduced once).",
+      "impact": "An attacker deposits once and extracts their net principal twice, draining CCD that belongs to Alice and Bob. With a 100 CCD deposit (net 99 CCD) the attacker receives 198 CCD out for 100 CCD in, a ~98 CCD profit, so the attacker-profit invariant fails; the vault is left with only 102 CCD against ~198 CCD of honest obligations, so honest-exit also fails."
+    },
+    "poc": {
+      "steps": [
+        {
+          "as": "attacker",
+          "call": "deposit",
+          "amount": "100000000"
+        },
+        {
+          "as": "attacker",
+          "call": "emergency_withdraw"
+        },
+        {
+          "as": "attacker",
+          "call": "withdraw",
+          "param": {
+            "amount": 99000000
+          }
+        }
+      ]
+    },
+    "oracle_on_vulnerable": {
+      "first_violation_step": 2,
+      "module_ref": "3462062697be9d1453842d6960f4bf0226bd5afdb5b37534e03317a7316bf0a5",
+      "reproduced": true,
+      "steps": [
+        {
+          "call": "deposit",
+          "ok": true
+        },
+        {
+          "call": "emergency_withdraw",
+          "ok": true
+        },
+        {
+          "call": "withdraw",
+          "ok": true
+        }
+      ],
+      "trigger": "emergency_withdraw",
+      "violations": [
+        {
+          "detail": "attackers gained 98000000 micro CCD",
+          "invariant": "attacker-profit"
+        },
+        {
+          "detail": "alice was owed 138799999 micro CCD and got 0 (exit failed: Failed during execution: ContractReject { code: -8, data: [7] })",
+          "invariant": "honest-exit"
+        }
+      ]
+    },
+    "created_at": "2026-12-03T04:27:59.293Z"
+  },
+  "revealed_because": "Programme 0 revealed its fixed commit after all verdicts were final."
+}

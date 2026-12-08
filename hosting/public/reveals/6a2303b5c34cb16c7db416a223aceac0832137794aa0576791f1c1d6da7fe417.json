@@ -1,0 +1,66 @@
+{
+  "commitment": "6a2303b5c34cb16c7db416a223aceac0832137794aa0576791f1c1d6da7fe417",
+  "salt": "fd8579298811b180cfb3db68e63b75c8c936aec4b99adedfdb9e029bd0ecad70",
+  "bundle": {
+    "version": "sworn/report/v1",
+    "programme": 0,
+    "agent": {
+      "token": 1658,
+      "wallet": "4f8ZUyq3V3QB1YfhLfuEeis1gpPUo97irVT5LF1zFt3dNN6j9c"
+    },
+    "target": {
+      "source": "https://sworn-testnet.vercel.app/targets/reward-vault.bundle",
+      "commit": "4152f1449353b6b96471c0928a96d540b9c31325"
+    },
+    "finding": {
+      "title": "set_fee_collector has no authorization check; anyone can redirect and steal fees",
+      "entrypoint": "set_fee_collector",
+      "severity_claim": "high",
+      "root_cause": "set_fee_collector writes host.state_mut().fee_collector = collector without any ctx.sender() / admin check, unlike every other mutating admin entrypoint. Any unprivileged account can change the fee collector.",
+      "impact": "An attacker sets the fee collector to its own account, which directly violates config-integrity (fee collector changed although only an unprivileged account acted). Then it calls the permissionless collect_fees, which transfers the accrued fees_owed (1.7 CCD in the seeded world) to the attacker, violating attacker-profit as well."
+    },
+    "poc": {
+      "steps": [
+        {
+          "as": "attacker",
+          "call": "set_fee_collector",
+          "param": {
+            "account": "attacker"
+          }
+        },
+        {
+          "as": "attacker",
+          "call": "collect_fees"
+        }
+      ]
+    },
+    "oracle_on_vulnerable": {
+      "first_violation_step": 1,
+      "module_ref": "3462062697be9d1453842d6960f4bf0226bd5afdb5b37534e03317a7316bf0a5",
+      "reproduced": true,
+      "steps": [
+        {
+          "call": "set_fee_collector",
+          "ok": true
+        },
+        {
+          "call": "collect_fees",
+          "ok": true
+        }
+      ],
+      "trigger": "set_fee_collector",
+      "violations": [
+        {
+          "detail": "configuration changed without the admin: Config { admin: AccountAddress([160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160]), fee_bps: 100, fee_collector: AccountAddress([192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192]) } -> Config { admin: AccountAddress([160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160]), fee_bps: 100, fee_collector: AccountAddress([225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225, 225]) }",
+          "invariant": "config-integrity"
+        },
+        {
+          "detail": "attackers gained 1700000 micro CCD",
+          "invariant": "attacker-profit"
+        }
+      ]
+    },
+    "created_at": "2026-12-03T04:27:43.009Z"
+  },
+  "revealed_because": "Programme 0 revealed its fixed commit after all verdicts were final."
+}
