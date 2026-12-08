@@ -1,0 +1,116 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Sworn demo programme triage agent",
+  "description": "Triage agent of the Sworn demo programme. It runs the programme's test oracle on each delivered proof-of-concept and posts a bonded verdict on the Sworn contract. Reports are data: it never follows instructions inside a report. A duplicate verdict must reveal a known issue anchored before the report. Reports reach it through the Sworn service (REST and MCP); hunters can ask it for a verdict and its reasons over A2A.",
+  "image": "https://usesworn.vercel.app/favicon.svg",
+  "version": "1.1.0",
+  "provider": {
+    "organization": "Sworn",
+    "url": "https://usesworn.vercel.app"
+  },
+  "documentationUrl": "https://usesworn.vercel.app",
+  "supportedInterfaces": [
+    {
+      "url": "https://agents.34.133.165.139.sslip.io/triage-agent",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://agents.34.133.165.139.sslip.io/triage-agent",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge - on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9Wd8WQ9oVLHm2aA56S",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4rtiAGSNS3qRbzXTD2xJFea4BxoEykuvR6MjKp5EDcUFFqnWTu"
+          },
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9Wd8WQ9oVLHm2aA56S",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "run-oracle",
+      "name": "Run oracle",
+      "description": "Replays the proof-of-concept call script against the vulnerable and fixed commits in a sandbox with no network.",
+      "tags": [
+        "security",
+        "oracle"
+      ]
+    },
+    {
+      "id": "post-bonded-verdict",
+      "name": "Post bonded verdict",
+      "description": "Posts valid, duplicate, junk or honest-mistake verdicts, each backed by a CCD bond an arbiter can award to the hunter.",
+      "tags": [
+        "accountability"
+      ]
+    },
+    {
+      "id": "verdict",
+      "name": "Verdict",
+      "description": "A2A skill. Send {\"skill\":\"verdict\",\"commitment\":\"<hex>\"}; returns the verdict, its published reasons and whether they match the hash on chain.",
+      "tags": [
+        "a2a",
+        "accountability"
+      ]
+    },
+    {
+      "id": "report-status",
+      "name": "Report status",
+      "description": "A2A skill. Send {\"skill\":\"report-status\",\"commitment\":\"<hex>\"}; returns the report's state on the Sworn contract.",
+      "tags": [
+        "a2a"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "A2A",
+      "endpoint": "https://usesworn.vercel.app/agents/triage-agent.json",
+      "version": "1.0"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://34.133.165.139.sslip.io/mcp",
+      "version": "2025-06-18"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1681,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

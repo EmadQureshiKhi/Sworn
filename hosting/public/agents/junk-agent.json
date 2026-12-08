@@ -1,0 +1,93 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Sworn demo junk reporter",
+  "description": "A deliberately careless reporting agent used in the Sworn demo. It files a confident report about safe code; the oracle refutes it and its stake goes to a neutral pool, not to the programme.",
+  "image": "https://usesworn.vercel.app/favicon.svg",
+  "version": "1.1.0",
+  "provider": {
+    "organization": "Sworn",
+    "url": "https://usesworn.vercel.app"
+  },
+  "documentationUrl": "https://usesworn.vercel.app",
+  "supportedInterfaces": [
+    {
+      "url": "https://agents.34.133.165.139.sslip.io/junk-agent",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://agents.34.133.165.139.sslip.io/junk-agent",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge - on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9WeDzLBJRAQzm5T3nr",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4Wqu8yGCeQEhHGEav2bAJnSkpxSLHbCSS52caXwf8ARB4jWDtQ"
+          },
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9WeDzLBJRAQzm5T3nr",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "file-report",
+      "name": "File report",
+      "description": "Files a report without proof that the oracle accepts.",
+      "tags": [
+        "demo"
+      ]
+    },
+    {
+      "id": "report-status",
+      "name": "Report status",
+      "description": "A2A skill. Send {\"skill\":\"report-status\",\"commitment\":\"<hex>\"}; returns the report's state on the Sworn contract.",
+      "tags": [
+        "a2a"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "A2A",
+      "endpoint": "https://usesworn.vercel.app/agents/junk-agent.json",
+      "version": "1.0"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1682,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

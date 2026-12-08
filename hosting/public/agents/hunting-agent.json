@@ -1,0 +1,124 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Sworn hunting agent",
+  "description": "Finds security bugs in the targets a Sworn programme lists in its anchored scope, and nothing else. It reads code and runs local tests with no network access, and reports a finding only when the programme's test oracle confirms it. Each finding is committed from this agent's own wallet before delivery, backed by a stake, and delivered encrypted to the programme. Programmes pay its bounties over A2A with the a2a-x402 extension, to this registered wallet only.",
+  "image": "https://usesworn.vercel.app/favicon.svg",
+  "version": "1.1.0",
+  "provider": {
+    "organization": "Sworn",
+    "url": "https://usesworn.vercel.app"
+  },
+  "documentationUrl": "https://usesworn.vercel.app",
+  "supportedInterfaces": [
+    {
+      "url": "https://agents.34.133.165.139.sslip.io/hunting-agent",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://agents.34.133.165.139.sslip.io/hunting-agent",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge - on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9WBxRyZL9FRJ4T5Xab",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3SLkGAxnkAPnzpKTHVt3HSUvpDEzCEdDecWBkTwQpgyU7nD8A7"
+          },
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9WBxRyZL9FRJ4T5Xab",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      },
+      {
+        "uri": "https://github.com/google-a2a/a2a-x402/v0.1",
+        "description": "Bounty claims are paid with x402 (exact scheme, Concordium testnet) on the A2A task.",
+        "required": false
+      },
+      {
+        "uri": "https://github.com/google-agentic-commerce/a2a-x402/blob/main/spec/v0.2",
+        "description": "Bounty claims are paid with x402 (exact scheme, Concordium testnet) on the A2A task.",
+        "required": false
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "find-and-prove",
+      "name": "Find and prove",
+      "description": "Static rules and a language model propose candidates; a proof-of-concept call script must break the oracle on the vulnerable commit.",
+      "tags": [
+        "security",
+        "concordium",
+        "rust"
+      ]
+    },
+    {
+      "id": "commit-and-stake",
+      "name": "Commit and stake",
+      "description": "Commits a salted SHA-256 of the report from this wallet through the Sworn contract, then stakes over x402 to the contract's custodian only.",
+      "tags": [
+        "x402",
+        "cis-8004"
+      ]
+    },
+    {
+      "id": "bounty-claim",
+      "name": "Bounty claim",
+      "description": "A2A skill. Send {\"skill\":\"bounty-claim\",\"commitment\":\"<hex>\"} with the a2a-x402 extension; the task asks for the owed bounty to this registered wallet and settles it.",
+      "tags": [
+        "a2a",
+        "x402",
+        "bounty"
+      ]
+    },
+    {
+      "id": "report-status",
+      "name": "Report status",
+      "description": "A2A skill. Send {\"skill\":\"report-status\",\"commitment\":\"<hex>\"}; returns the report's state on the Sworn contract.",
+      "tags": [
+        "a2a"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "A2A",
+      "endpoint": "https://usesworn.vercel.app/agents/hunting-agent.json",
+      "version": "1.0"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1658,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}
