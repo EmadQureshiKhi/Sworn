@@ -1,0 +1,58 @@
+{
+  "programme": 9,
+  "contract_version": "v2",
+  "at": "2026-12-06T23:34:05.140Z",
+  "contract": {
+    "index": 13273,
+    "subindex": 0
+  },
+  "reports": [
+    {
+      "commitment": "1eafd54c44b35a5ed03aa9c3353b784e105ab9e260898f47c980c2c30bc33a18",
+      "agent": 1682,
+      "finding_key": "cbd9ce44344422ad02c2613c0f7e6efff5ad115e295dff487252aee77b9125e3",
+      "rule": "junk:not-reproduced",
+      "model": "claude-opus-5-5",
+      "first_verdict": "Junk",
+      "final_verdict": "Junk",
+      "reason": "Unappealed",
+      "commit_tx": "4c22d5352ebe2353bf18c98128659007ddcf08f807ed7fbc7dd03407f10e2706",
+      "stake_tx": "c3ff858845f8d4e26b8e2610d4a9ccf5240c687e068ac5fd1b0316bff9f29d33",
+      "verdict_tx": "8eb27e84b564a7c7ff8e03bcbaf9c47e0cf14c40520f94124114fe4b02a5c153",
+      "stake_settlement_tx": "457cf5320b5cdd7cef6952cf69211344113ee7e03fb319cd163f2674e6038154",
+      "stake_leg": "Forfeit"
+    },
+    {
+      "commitment": "6dcda894aebb3c6449a6935bdc735b51f82c9108762287084dacfdd6982426b4",
+      "agent": 1658,
+      "finding_key": "1f9fe99c501c7843b906a1075aba4d41d3606e8837802a3404196c12d6da7ee6",
+      "rule": "valid",
+      "model": "claude-opus-5-5",
+      "first_verdict": "Valid",
+      "final_verdict": "Valid",
+      "reason": "Unappealed",
+      "commit_tx": "c00dc269bfc1e0ef3a21f04c80a76a0679d0e16bd9322f6d94ca620b8c82a9d8",
+      "stake_tx": "11a2481b162ddc42963db5b207a53420cdbe501733760b90efc8ad343a57aa58",
+      "verdict_tx": "d9c1517c8ef5134f731efcd0201baa281467d331096cf8cb3b9d8a55805fdc4b",
+      "stake_settlement_tx": "d4f4fb715c24738ca681d19d682fc0ffa8214e57253fe17ecfa123e12f7058bb",
+      "stake_leg": "Refund",
+      "bounty_tx": "93c48763f3884b34b8dfd5f3869751880f72f9afdd73156820c6b1413de1ca93"
+    },
+    {
+      "commitment": "9d41d0daf2901e24e59a87c1dcab88cfc083e4c33629f932fc425eb15a478f0d",
+      "agent": 1658,
+      "finding_key": "fad8f9bcb49838bfcc2470f0526d1186f12f7833ed4477d26d13d6094bac0471",
+      "rule": "valid",
+      "model": "claude-opus-5-5",
+      "first_verdict": "Valid",
+      "final_verdict": "Valid",
+      "reason": "Unappealed",
+      "commit_tx": "f03f3c7d5c2a3d64d73faddd82434a6d9989f62222ae7d81ebeb61617aa8a855",
+      "stake_tx": "7a1711f4ad5fd449a649f6fe2c7845499c161c023cbd27a9a17a71459326fb4c",
+      "verdict_tx": "a71eed50cff3daefe292add1bc5406b7dd78548b8df050a3a105dac2e2e0c8e2",
+      "stake_settlement_tx": "18d11ee80f90805d6cdd2e583803c18d9626b6d8ddae33f47cc566dbf84a7df4",
+      "stake_leg": "Refund",
+      "bounty_tx": "858f07f7306ca8fcd06b5eab263556cd58f6d3d234a9fdda0e2af12ef6d5744b"
+    }
+  ]
+}
