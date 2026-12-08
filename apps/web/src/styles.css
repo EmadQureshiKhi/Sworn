@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("./assets/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Pixel Circle";
+  src: url("./assets/fonts/GeistPixel-Circle.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Paper theme (the public site). The app shell redefines the same tokens for its dark theme below, so every
+   component reads one set of names and takes the look of the surface it sits on. */
+@theme {
+  --color-ink: #121110;
+  --color-ink-2: #34312d;
+  --color-muted: #6d6962;
+  --color-faint: #a29e96;
+  --color-bg: #f4f1ea;
+  --color-card: #fbfaf6;
+  --color-sunk: #ebe7de;
+  --color-line: #ddd8cd;
+  --color-line-2: #cbc5b8;
+  --color-accent: #ff5a1f;
+  --color-accent-2: #ff7a45;
+  --color-accent-ink: #b33a08;
+  --color-accent-soft: #ffe6d9;
+  --color-seal: #b33a08;
+  --color-seal-soft: #ffe6d9;
+  --color-pos: #1c7a45;
+  --color-pos-soft: #e1f1e6;
+  --color-neg: #b4321f;
+  --color-neg-soft: #f8e3df;
+  --color-warn: #8a5a08;
+  --color-warn-soft: #f6ecd9;
+  --color-info: #3b3833;
+  --color-info-soft: #ebe7de;
+
+  --radius-card: 4px;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Geist Pixel", "Geist Mono", ui-monospace, monospace;
+  --font-dots: "Geist Pixel Circle", "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Geist", -apple-system, sans-serif;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+@keyframes type-in {
+  from { opacity: 0; transform: translateX(-6px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.theme-app {
+  --color-ink: #ebe8e2;
+  --color-ink-2: #bdb8ae;
+  --color-muted: #8a857c;
+  --color-faint: #5d5a54;
+  --color-bg: #070707;
+  --color-card: #0e0e0e;
+  --color-sunk: #161616;
+  --color-line: #232323;
+  --color-line-2: #333232;
+  --color-accent-ink: #ff7a45;
+  --color-accent-soft: rgb(255 90 31 / 0.13);
+  --color-seal: #ff7a45;
+  --color-seal-soft: rgb(255 90 31 / 0.13);
+  --color-pos: #4fd08a;
+  --color-pos-soft: rgb(79 208 138 / 0.12);
+  --color-neg: #ff6b5b;
+  --color-neg-soft: rgb(255 107 91 / 0.12);
+  --color-warn: #f2b54a;
+  --color-warn-soft: rgb(242 181 74 / 0.12);
+  --color-info: #c9c5bd;
+  --color-info-soft: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+html, body { min-height: 100%; }
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  button:not(:disabled), a, summary, [role="button"], label[for] { cursor: pointer; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection { background: var(--color-accent); color: #fff; }
+}
+
+@layer components {
+  /* Small uppercase label used across the app (the reference's terminal captions). */
+  .cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  /* A dotted rule, drawn with a radial gradient so it stays crisp at any zoom. */
+  .dots-x { background-image: radial-gradient(circle, currentColor 1px, transparent 1.3px); background-size: 6px 6px; background-position: 0 50%; background-repeat: repeat-x; }
+  /* Faint dot field behind the app's content pages. */
+  .dot-field { background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px); background-size: 14px 14px; }
+  .paper-grid { background-image: linear-gradient(var(--color-line) 1px, transparent 1px); background-size: 100% 120px; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .thin-scroll { scrollbar-width: thin; scrollbar-color: var(--color-line-2) transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
