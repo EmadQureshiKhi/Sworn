@@ -1,0 +1,9 @@
+{$SWORN_DOMAIN} {
+	encode gzip
+	reverse_proxy sworn:4300
+}
+
+agents.{$SWORN_DOMAIN} {
+	encode gzip
+	reverse_proxy agents:4600
+}
