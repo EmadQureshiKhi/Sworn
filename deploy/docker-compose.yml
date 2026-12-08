@@ -1,0 +1,56 @@
+# On the VM: SWORN_DOMAIN=<ip>.sslip.io SWORN_PUBLIC_API=https://<ip>.sslip.io docker compose up -d --build
+services:
+  sworn:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      SWORN_PUBLIC_API: ${SWORN_PUBLIC_API}
+    volumes:
+      - ./data/keys:/data/keys:ro
+      - ./data/server:/data/server
+  agents:
+    # The agents' A2A endpoints. No keys are mounted.
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.agents
+    restart: unless-stopped
+    environment:
+      SWORN_API: http://sworn:4300
+      SWORN_A2A_PUBLIC: https://agents.${SWORN_DOMAIN}
+  triage:
+    # The programme's triage agent as a standing service, for the programme in SWORN_PROGRAMME. It holds only its own
+    # keys (the triage agent's wallet and the programme's X25519 key) and the model key, all mounted read-only.
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.triage
+    restart: unless-stopped
+    profiles: ["triage"]
+    # The oracle replays each proof with networking denied in its own network namespace (unshare --net). Docker's default
+    # seccomp profile allows unshare only with CAP_SYS_ADMIN, so the container gets that capability; the default seccomp
+    # and AppArmor profiles stay on. It still holds the triage wallet and programme keys, so a later step is to run the
+    # oracle in a separate keyless container instead (docs/THREAT_MODEL.md).
+    cap_add: ["SYS_ADMIN"]
+    environment:
+      SWORN_API: http://sworn:4300
+      SWORN_PROGRAMME: ${SWORN_PROGRAMME:-}
+      CARGO_BUILD_JOBS: "1"
+    volumes:
+      - ./data/triage/keys:/data/keys:ro
+      - ./data/triage/private:/data/private
+      - ./data/triage/work:/data/work
+      - ./data/triage/anthropic:/run/secrets/anthropic:ro
+  caddy:
+    image: caddy:2.10.2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SWORN_DOMAIN: ${SWORN_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+volumes:
+  caddy_data:
