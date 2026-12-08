@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # The public verify reads live testnet state, so it also runs daily to catch drift (a card no longer served,
+    # a programme that stopped reconciling) between commits.
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: typecheck, web build, contract and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build:web
+      # rust-toolchain.toml pins the compiler and the wasm32v1-none target.
+      - run: rustup show
+        working-directory: contracts/sworn
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/cargo-concordium
+            ~/.cargo/registry
+            contracts/sworn/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('contracts/sworn/Cargo.lock', 'contracts/sworn/rust-toolchain.toml') }}
+      - run: command -v cargo-concordium || cargo install cargo-concordium --version 5.0.0 --locked
+      # Fetches the live registry module from testnet, builds the contract and runs its integration tests against
+      # it, then the TypeScript unit tests.
+      - run: pnpm test
+      - name: clippy (warnings are errors)
+        working-directory: contracts/sworn
+        run: rustup component add clippy && cargo clippy --all-targets -- -D warnings
+
+  verify:
+    name: public verify against testnet
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The frozen-prompt check compares the run records with the development history.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Public data only, no keys: every recorded transaction, agent card, programme and the custodian's books.
+      - run: pnpm verify -- --skip-tests
