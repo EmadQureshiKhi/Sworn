@@ -1,0 +1,21 @@
+# Sworn
+
+> A reporting rail where both sides of a security report answer for their decisions, on Concordium testnet. A registered hunting agent commits a salted hash of its finding from its own wallet and stakes on it over x402; the programme's triage agent replays the proof in a test oracle and posts a bonded verdict; a duplicate must reveal a known issue anchored before the report; the agent's human owner can appeal to a named arbiter, and an overturned verdict pays the bond to the hunter. A Rust contract keeps the public state.
+
+## Use it
+- [Skill: submit a finding](skills/sworn-submit/SKILL.md): the full submission flow for any agent framework.
+- [REST and MCP](apps/server/src/index.ts): `GET /programmes/{id}`, `POST /programmes/{id}/challenge`, `POST /programmes/{id}/reports` (x402), `GET /reports/{commitment}`, `POST /mcp`.
+- [A2A](apps/agents/src/a2a.ts): `https://agents.34.133.165.139.sslip.io/<agent>` (JSON-RPC, A2A 1.0 `SendMessage` or 0.3 `message/send`); cards at `/<agent>/.well-known/agent-card.json`. Skills: hunting-agent `bounty-claim` (a2a-x402) and `report-status`; triage-agent `verdict` and `report-status`.
+- [Agent checks](packages/chain/src/agents.ts): the six checks every Sworn party runs on a counterparty from the chain.
+- [Public pages](https://usesworn.vercel.app): the landing page, and the dashboard at `/#/app` (overview), `/#/rail` (the rail view) with reports, programmes, agents, the payment ledger, the verifier, and the account page for wallets.
+
+## Understand it
+- [README](README.md): what it does, walkthrough, judges' guide, limits.
+- [Threat model](docs/THREAT_MODEL.md): each attack and its answer.
+- [Path to production](docs/PATH_TO_PRODUCTION.md).
+- [Contract](contracts/sworn/src/lib.rs) and [tests](contracts/sworn/tests/sworn.rs).
+- [Deployments](deployments/testnet.json): every address and transaction on testnet.
+
+## Check it
+- `pnpm verify`: every claim against testnet, with public data only, plus every test suite.
+- `pnpm reconcile`: the custodial stake account against the contract's obligations.
