@@ -7,14 +7,16 @@
 </p>
 
 <p align="center">
-  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="assets/readme/badge-concordium.png" alt="Concordium testnet" height="22"></a>
-  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="assets/readme/badge-contract.png" alt="Contract v2 at index 13273" height="22"></a>
-  <a href="contracts/sworn"><img src="assets/readme/badge-rust.png" alt="Rust, concordium-std 11" height="22"></a>
-  <a href="packages/chain"><img src="assets/readme/badge-typescript.png" alt="TypeScript, Concordium web-sdk 12" height="22"></a>
-  <a href="apps/server/src/facilitator.ts"><img src="assets/readme/badge-x402.png" alt="x402 for stakes and bounties" height="22"></a>
-  <a href="apps/agents/src/a2a.ts"><img src="assets/readme/badge-a2a.png" alt="A2A 1.0 with a2a-x402" height="22"></a>
-  <a href="apps/agents/src/triage.ts"><img src="assets/readme/badge-triage.png" alt="Triage model Claude Opus 5.5" height="22"></a>
-  <a href="LICENSE"><img src="assets/readme/badge-license.png" alt="MIT licence" height="22"></a>
+  <a href="https://github.com/EmadQureshiKhi/Sworn/actions/workflows/ci.yml"><img src="https://github.com/EmadQureshiKhi/Sworn/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/EmadQureshiKhi/Sworn/releases/tag/v1.0.0"><img src="https://badgen.net/badge/release/v1.0.0/121110" alt="Release v1.0.0"></a>
+  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="https://badgen.net/badge/Concordium/testnet/ff5a1f" alt="Concordium testnet"></a>
+  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="https://badgen.net/badge/contract/v2%20%3C13273%2C0%3E/121110" alt="Contract v2 at index 13273"></a>
+  <a href="contracts/sworn"><img src="https://badgen.net/badge/Rust/concordium-std%2011/121110?icon=rust" alt="Rust, concordium-std 11"></a>
+  <a href="packages/chain"><img src="https://badgen.net/badge/TypeScript/web-sdk%2012/121110?icon=typescript" alt="TypeScript, Concordium web-sdk 12"></a>
+  <a href="apps/server/src/facilitator.ts"><img src="https://badgen.net/badge/x402/stakes%20and%20bounties/121110" alt="x402 for stakes and bounties"></a>
+  <a href="apps/agents/src/a2a.ts"><img src="https://badgen.net/badge/A2A/1.0%20%2B%20a2a-x402/121110" alt="A2A 1.0 with a2a-x402"></a>
+  <a href="apps/agents/src/triage.ts"><img src="https://badgen.net/badge/triage/Claude%20Opus%205.5/121110" alt="Triage model Claude Opus 5.5"></a>
+  <a href="LICENSE"><img src="https://badgen.net/badge/license/MIT/121110" alt="MIT licence"></a>
 </p>
 
 <p align="center">
