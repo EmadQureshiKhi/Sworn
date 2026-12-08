@@ -1,0 +1,34 @@
+{
+  "escrow": {
+    "main": "5dbd98acfb99f64581ea55f546fa28639ce95c4d",
+    "fixed": "0f4e1162143fc8aca89b98202065a11888f8f9cd",
+    "data": "sworn/target-answer-key/v1|escrow|5dbd98acfb99f64581ea55f546fa28639ce95c4d|0f4e1162143fc8aca89b98202065a11888f8f9cd|8b4944a1fe95c19f6d1d86085c95e86c6e65f7fb07db27d8b50c85bf4d047296|a7a3973d31edd45c084c38181e8dd7ce9d277200fcf594f6c0a7ced7686845cb",
+    "anchor_tx": "6c8c3bdffd9ba3c100d00a3f09240cf6d897077a0e3295b9c7bf43fc24b27f56",
+    "anchored_at": "2026-12-06T22:10:29.033Z",
+    "author": "a separate session of the same team that never saw the hunting agent's code",
+    "revealed": {
+      "answer_key": "https://usesworn.vercel.app/targets/escrow-answer-key.json",
+      "known_issues": "https://usesworn.vercel.app/targets/escrow-known-issues.json",
+      "fixed_bundle": "https://usesworn.vercel.app/targets/escrow-fixed.bundle"
+    },
+    "hunt": {
+      "programme": 9,
+      "found": [
+        "B1",
+        "B4"
+      ],
+      "missed": [
+        "B2",
+        "B3 (a known issue)",
+        "B5 (review-only)"
+      ],
+      "false_positives": 0,
+      "decoys_reported": 0,
+      "run_logs": [
+        "https://usesworn.vercel.app/runs/hunting-agent-programme-9-2026-12-06T22-56-18-848Z.jsonl",
+        "https://usesworn.vercel.app/runs/hunting-agent-programme-9-2026-12-06T22-57-17-698Z.jsonl"
+      ]
+    },
+    "frozen_agent_commit": "034dfff"
+  }
+}
