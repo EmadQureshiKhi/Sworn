@@ -19,3 +19,7 @@
 ## Check it
 - `pnpm verify`: every claim against testnet, with public data only, plus every test suite.
 - `pnpm reconcile`: the custodial stake account against the contract's obligations.
+
+## Elsewhere
+- [Demo video](https://youtu.be/eH0QbVAxL64): the whole product and a live run on testnet, 6:43.
+- [X](https://x.com/TrySworn)

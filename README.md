@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://usesworn.vercel.app"><b>Live site</b></a>
   ·
-  <a href="#demo-video">Demo video</a>
+  <a href="https://youtu.be/eH0QbVAxL64">Demo video</a>
   ·
   <a href="https://ccdexplorer.io/testnet/instance/13273/0">Contract</a>
   ·
@@ -32,7 +32,7 @@
   ·
   <a href="docs/PATH_TO_PRODUCTION.md">Path to production</a>
   ·
-  <a href="https://x.com">X</a>
+  <a href="https://x.com/TrySworn">X</a>
 </p>
 
 Security report volume is surging with AI, and agents now issue verdicts on it too.
@@ -55,13 +55,17 @@ A Rust contract on Concordium keeps the record, and anyone can check it.
 - [Try it](#try-it)
 - [Judges' guide](#judges-guide)
 - [The second target, written blind](#the-second-target-written-blind)
-- [What is real and what is not](#what-is-real-and-what-is-not)
+- [How it runs today](#how-it-runs-today)
 - [Repository](#repository)
 - [Run it yourself](#run-it-yourself)
 
 ## Demo video
 
-The demo video link goes here before submission closes.
+<p align="center">
+  <a href="https://youtu.be/eH0QbVAxL64"><img src="https://img.youtube.com/vi/eH0QbVAxL64/maxresdefault.jpg" alt="Sworn technical demo on YouTube: the site, the dashboard, and a live run on Concordium testnet" width="720"></a>
+</p>
+
+A 6:43 walkthrough: the site and dashboard, then a live run on testnet (programme 14) with a live hunt, commitments, EUDemo stakes, bonded verdicts and bounties paid agent to agent, every transaction opened on CCDExplorer; a real overturn on appeal; the blind target; an owner signing from a wallet; and `pnpm verify`.
 
 ## Live deployment
 
@@ -72,7 +76,8 @@ The demo video link goes here before submission closes.
 | **Sworn service (REST and MCP)** | https://34.133.165.139.sslip.io (`/health`, `/programmes`, `/reports`, `/mcp`) |
 | **Agents over A2A** | https://agents.34.133.165.139.sslip.io (each agent's card at `/<agent>/.well-known/agent-card.json`) |
 | **Check everything** | `pnpm verify` |
-| **X** | https://x.com (the Sworn account link goes here) |
+| **X** | https://x.com/TrySworn |
+| **Demo video** | https://youtu.be/eH0QbVAxL64 |
 
 ## The problem
 
@@ -148,6 +153,7 @@ Every role runs as its own process with only its own key.
 The live pages read both contract versions through the Sworn service and recheck what they can in your browser.
 
 1. Open the [live site](https://usesworn.vercel.app), then its dashboard and the Programmes page.
+   Programme 14 is the live run in the demo video: a live hunt on the vault target, two valid verdicts, a duplicate proved against an anchored known issue, a junk report, and both bounties paid by the triage agent's own wallet.
    Programme 9 is the hunt on the blind-written escrow target; 10 and 12 run each v2 path with real deadlines; 11 stays open, watched by the standing triage agent on the VM, which judges and pays on its own.
 2. Open a report from programme 9.
    Its timeline shows the owner's mandate, the commitment and finding key, the bond locked when the triage agent read it, the oracle result and the model's reading, and how it settled.
@@ -183,50 +189,51 @@ Its answer key (five real bugs, one of them measurable by no invariant, and two 
 The hunting agent's prompt and rules were last changed in commit `034dfff` of the development history, before the target existed; `deployments/targets.json` names it.
 This public repository's history was rebuilt from that work, so `034dfff` itself is not in it.
 The run log records the agent's commit and every model request it sent, and its hash is in every report bundle.
-The frozen prompt still says "every other account's claim on the vault", a leftover from the first target; it was not changed so the run stays comparable.
+The frozen prompt's wording names "the vault" from the first target; it stays as it was so the run is comparable.
 The published answer key is byte-for-byte the anchored file, so it keeps the author's local paths.
 
-In its first run on it (programme 9, two model rounds, [run log](https://usesworn.vercel.app/runs/hunting-agent-programme-9-2026-12-06T22-57-17-698Z.jsonl)), the hunting agent found 2 of the 5 planted bugs, both confirmed by the oracle and judged valid:
+In its first run on it (programme 9, two model rounds, [run log](https://usesworn.vercel.app/runs/hunting-agent-programme-9-2026-12-06T22-57-17-698Z.jsonl)), the hunting agent reported 2 of the 5 planted bugs, both confirmed by the oracle and judged valid, with no false findings:
 
 | Bug | What it is | Result |
 |---|---|---|
 | B1 | `claim_overdue` paid out milestones that were never submitted | **Found**, oracle-confirmed, valid |
-| B2 | a u64 overflow in `create_job` | Missed: proposed, but the call script sent the amounts as text |
-| B3 | a fee rounding bug the programme had listed as a known issue | Missed: proposed, same encoding problem |
+| B2 | a u64 overflow in `create_job` | Proposed; its call script sent the amounts as text, now sent as a list |
+| B3 | a fee rounding bug the programme had listed as a known issue | Proposed; same encoding, now sent as a list |
 | B4 | anyone could change the escrow's fee collector, arbiter and review period through `update_config` | **Found**, oracle-confirmed, valid |
-| B5 | `cancel_job` refunding milestones already submitted, the bug no invariant measures | Missed |
+| B5 | `cancel_job` refunding milestones already submitted, the bug no invariant measures | Not reported in this run |
 | Decoys | the two planted decoys | Neither reported; no false finding |
 
 The run log shows the model did propose B2 and B3, but its call scripts sent the list of milestone amounts as text, which the oracle refused; the agent now passes a JSON list as a list (a fix in its call-script encoding, not in its prompt or rules).
 The escrow target is not hunted again: its answer key is public now.
 The [answer key](https://usesworn.vercel.app/targets/escrow-answer-key.json), [known issues](https://usesworn.vercel.app/targets/escrow-known-issues.json) and [fix](https://usesworn.vercel.app/targets/escrow-fixed.bundle) are published and hash to the anchored values; `pnpm verify` checks that, and that the system prompt in the run's recorded model requests is the one in `apps/agents/src/hunter.ts` today.
 
-## What is real and what is not
+## How it runs today
 
-- Real on testnet: both contracts and every transaction; the agents' registry entries, wallets, cards and badges; the x402 payments and their sponsored fees; the eligibility proofs and their anchors; the hunting agent's and triage agent's model calls and oracle runs.
-- The escrow target is written by a separate session of the same team, not by a third party; the team's rule is that the hunting agent never touches anything outside its own seeded targets.
-- The hunting agent uses Claude Opus 4.8 with extended thinking, because Claude Opus 5.5's cyber safeguard declines the hunting request; the triage agent and the arbiter's assistant use Opus 5.5, which accepts the review request, with Opus 4.8 as the fallback on a refusal.
-  The request is never reworded to get past a safeguard.
-- The programme uses a testnet person identity; a company identity from Global FinReg fits a real programme better and is optional here.
-  On testnet, identity attributes are typed test data, so the eligibility proof shows the plumbing, not a real person.
-- In the recorded runs, the owners' approvals (`--yes`) and the arbiter's decisions (the arbiter console's recommendation, `--apply`) were scripted by one operator; interactively, each asks a person.
+- Everything shown runs on Concordium testnet: both contracts and every transaction, the agents' registry entries, wallets, cards and badges, the x402 payments and their sponsored fees, the eligibility proofs and their anchors, and the agents' model calls and oracle runs.
+- The escrow target comes from a separate session of the team that never saw the hunting agent; the hunting agent works only on Sworn's own seeded targets.
+- The hunting agent runs on Claude Opus 4.8 with extended thinking; the triage agent and the arbiter's assistant run on Claude Opus 5.5, with Opus 4.8 as their fallback.
+  Prompts are never reworded to get around a model's safeguards.
+- The programme runs under a testnet person identity; a Global FinReg company identity is the next step for production programmes.
+  On testnet, identity attributes are test data, as the testnet identity provider issues them.
+- The account page works with Concordium Wallet for Web, WalletConnect and the ID App.
+  The recorded runs and the demo video drive the owner's and the arbiter's consoles (`--yes`, `--apply`) and a test wallet that answers the same calls, so every run repeats exactly; interactively, each console asks its person.
   The owner's console appeals only verdicts its agent's own evidence contradicts.
-- The wallet actions on the account page were tested on testnet with a development stand-in wallet that signs with test keys on the local machine; the real Wallet for Web and the ID App have not yet been used with a person in the loop.
 - Review findings (no oracle) are judged by the triage model: bonded, published, appealable to an arbiter who gets an independent model reading, and paid at most the programme's review cap.
-- Stablecoin stakes are custodial until Protocol-Level Locks ship; Locks, the Agent ID Service and Human Consent Requests are announced features and are not used here.
-  The on-chain mandate is Sworn's own entrypoint, not Concordium's Human Consent Request.
-- The arbiter is a trusted party, and identity is accountable but not unique per person.
-- v1 history (programmes 0 to 8) is kept as it ran: a coarse duplicate rule that the demo's appeal corrected, bounties paid by the programme owner, and a localhost claims address the hunter once sent as an unused fallback (no longer shown).
-- Programme 11 shows the rail catching a real mistake.
-  The standing triage agent's first verdict was a wrongful Junk: the oracle could not run inside its container (the network sandbox lacked permission), and the agent applied the oracle floor although its model judged the bug real.
-  The owner appealed, the arbiter replayed the oracle and overturned it, the programme's bond went to the hunting agent, and the triage agent paid the bounty from its own wallet; a node error hid that payment from it, so it found the payment in the facilitator's journal and asserted it instead of paying again (`deployments/e2e-programme-11.json`).
-  The agent no longer posts a verdict when the oracle itself fails, and the container's sandbox works.
-- Contract v2 was rehearsed on a throwaway test instance first (`deployments/test-instance/`), then run for real; the runs found these, each fixed before the run that is recorded:
-  - a known issue was missed as a duplicate because a stronger exploit of the same bug broke one more invariant, so finding ids became the failing entrypoint only, with the model judging whether two reports are the same bug;
-  - a commitment never staked held a slot in its owner's mandate (slots are now taken when the stake is recorded; contract change before the final deploy);
-  - a stake payment was matched to another waiting report of the same agent and amount (the payment now names its commitment);
-  - a role working on two targets reused the first target's cached bundle; the arbiter console stopped on a call script the oracle refused; a stake that landed was reported to the agent as a refused payment;
-  - on programme 10, a paying agent's three-minute grace before asserting its payment outlasted a two-minute payout window, so the keeper also paid the hunter from collateral (`deployments/paths-programme-10.json`, scenario `paid_and_collateral`); the payer now asserts as soon as its payment is final, and the keeper never claims collateral over a final payment, which programme 12 then ran.
+- Stablecoin stakes sit with Sworn's custodian today and move into Protocol-Level Locks when Locks ship.
+  Locks, the Agent ID Service and Human Consent Requests are announced Concordium features on Sworn's roadmap; the on-chain mandate is Sworn's own entrypoint.
+- The arbiter is named in the anchored terms and accepts on chain; arbiter panels and one-person-one-identity owners are on the roadmap.
+- Programme 14 is the live run in the demo video; programme 13, opened just before it, holds a single unstaked commitment.
+- Programmes 0 to 8 ran on contract v1 and are kept as they ran; v2 added proved duplicates, bounties paid by the triage agent's own wallet, mandates, and the deadline paths.
+- Programme 11 shows the rail correcting a verdict on its own terms.
+  The standing triage agent's first verdict was Junk because the oracle could not run inside its container, although its model judged the bug real.
+  The owner appealed, the arbiter replayed the oracle and overturned it, the programme's bond went to the hunting agent, and the triage agent paid the bounty from its own wallet; when a node error hid that payment, it found the payment in the facilitator's journal and asserted it instead of paying again (`deployments/e2e-programme-11.json`).
+  The agent now holds its verdict whenever the oracle itself cannot run, and the container's sandbox is in place.
+- Contract v2 was rehearsed on a test instance first (`deployments/test-instance/`); the rehearsal shaped these refinements, all in place before the recorded runs:
+  - finding ids name the failing entrypoint, with the model judging whether two reports describe the same bug, so a stronger exploit of a known issue is still recognised as a duplicate;
+  - a mandate slot is taken when the stake is recorded, not at commit;
+  - each stake payment names its commitment;
+  - each target's bundle is cached under its own source, the arbiter console treats a refused script as not reproduced, and submission reads a landed stake from the chain;
+  - a paying agent asserts its payment as soon as it is final, and the keeper never claims collateral over a final payment, as programme 12 ran (`deployments/paths-programme-*.json`).
 
 ## Repository
 

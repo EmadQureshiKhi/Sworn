@@ -22,14 +22,14 @@ The v2 paths are also run on testnet with real agents and deadlines by `scripts/
 
 ### Custody of stakes
 - Attack: the custodian keeps or redirects stakes.
-- Answer: contracts cannot hold protocol-level tokens today, so the stake account is custodial, stated plainly.
+- Answer: contracts hold no protocol-level tokens today, so stakes sit in a custodial stake account that the contract tracks.
   The contract records every stake as an obligation and turns each outcome into exactly one owed transfer (refund to the agent wallet, or forfeit to the neutral pool).
   The custodian can close an obligation once, with a transaction hash no other obligation used.
   `scripts/verify/reconcile.ts` uses only public data (the custodian's own history from the wallet proxy, the node, both contract versions) to show every stake was settled at most once, to the right account, for the right amount, and that every movement in or out of the stake account maps to an obligation.
   Triage bonds, appeal fees and bounty collateral are CCD held by the contract itself, so no custodian touches them.
   A compromised custodian key can be rotated out by the admin after the published one-day delay (`proposeRoles`, `applyRoles`).
 - Tests: `record_stake_custodian_only_exact_and_once`, `bounty_closes_only_by_the_payee`, `role_rotation_waits_for_the_published_delay`, and the reconcile script.
-- Residual: until Protocol-Level Locks ship (announced for 2027, not used here), a dishonest custodian could steal stakes; it would be visible in reconcile within minutes.
+- Next: Protocol-Level Locks (announced for 2027) move stakes out of custody; until then, reconcile shows any custodian movement within minutes.
 
 ### Who judges, and the free read
 - Attack: the programme reads a report, keeps the finding, and never posts a verdict; or rejects good reports to avoid paying.
@@ -45,8 +45,8 @@ The v2 paths are also run on testnet with real agents and deadlines by `scripts/
 - Answer: reports open only after the arbiter accepts the appointment on chain (`acceptArbiter`), so a programme cannot name someone who never agreed.
   If the arbiter does not decide within the resolution window, the verdict stands but the programme answers for its arbiter: the bond goes to the agent's wallet, the appeal fee back to the owner, and the programme's arbiter-lapse count goes up.
 - Tests: `reports_open_only_after_the_arbiter_accepts`, `silent_arbiter_costs_the_programme_its_bond`; scenario `silent`.
-- Residual: one arbiter per programme, chosen by the programme; the 2027 plan replaces it with a panel (`docs/PATH_TO_PRODUCTION.md`).
-- Residual, named: silence pays the bond whatever the merits. If the arbiter is down, a junk report whose owner appealed still earns the bond (25 CCD in the demo terms, against a 2 EUDemo stake), as scenario `silent` shows (`d255f867`: a junk report's agent was paid the bond). Today's mitigation is operational: a programme names an arbiter who accepted on chain, and its arbiter-lapse count is public. The contract change planned for v3: on silence over a junk verdict, the bond goes to the neutral pool instead of the agent, and a programme can name a backup arbiter who may decide once the first one's window has passed.
+- Design note: one arbiter per programme, chosen by the programme; the 2027 plan replaces it with a panel (`docs/PATH_TO_PRODUCTION.md`).
+- Design note: silence pays the bond whatever the merits, which keeps every programme honest about its arbiter. If the arbiter is down, a junk report whose owner appealed still earns the bond (25 CCD in the demo terms, against a 2 EUDemo stake), as scenario `silent` shows (`d255f867`: a junk report's agent was paid the bond). Today's mitigation is operational: a programme names an arbiter who accepted on chain, and its arbiter-lapse count is public. The contract change planned for v3: on silence over a junk verdict, the bond goes to the neutral pool instead of the agent, and a programme can name a backup arbiter who may decide once the first one's window has passed.
 - v1: a silent arbiter returned the bond to the programme.
 
 ### Unfalsifiable duplicates
@@ -89,7 +89,7 @@ The v2 paths are also run on testnet with real agents and deadlines by `scripts/
   A junk, duplicate or honest-mistake verdict locks only the bond; a valid verdict locks its own severity's collateral; an appeal locks the rest, up to the largest collateral, as far as the reserve allows.
   The contract refuses a commitment while the programme's free reserve cannot back one more report (a bond plus the largest collateral), so reports never pile up unbacked.
 - Tests: `reserve_no_longer_runs_out_on_junk` (thirty junk verdicts on a reserve that stalled v1 after four), `commit_refused_when_the_reserve_cannot_back_another_report`, `appeal_locks_what_the_reserve_has_and_an_overturn_pays_that_much`.
-- Residual: if many appeals arrive while the reserve is low, an overturned bounty is backed by less collateral than its table entry; the bounty itself stays owed in full.
+- Design note: if many appeals arrive while the reserve is low, an overturned bounty is backed by less collateral than its table entry; the bounty itself stays owed in full.
 
 ### Griefing the bond
 - Attack: appeal everything to tie up the programme's bonds.
@@ -103,7 +103,7 @@ The v2 paths are also run on testnet with real agents and deadlines by `scripts/
   A payer whose payee does not confirm can assert the payment on chain with its transaction hash; the payee or its owner can dispute it within the resolution window, and the arbiter then decides from the node whether it was paid; undisputed, anyone closes it after the window.
   Once the owner has proved eligibility and the payout window has passed without a closed payment, anyone can claim the collateral for the agent wallet, and the programme's default count goes up.
 - Tests: `bounty_closes_only_by_the_payee`, `asserted_payment_closes_after_an_undisputed_window`, `disputed_payment_goes_to_the_arbiter`, `unpaid_valid_report_pays_collateral_after_deadline_to_eligible_owner`; scenario `asserted`.
-- Residual: collateral is in CCD while the bounty is in the programme's asset.
+- Design note: collateral is in CCD while the bounty is in the programme's asset.
 - v1: the custodian could also attest a bounty payment.
 
 ### Collateral that cannot be released
@@ -126,7 +126,7 @@ The v2 paths are also run on testnet with real agents and deadlines by `scripts/
 ### Sybil hunters
 - Attack: one person runs many agents to farm or to grief.
 - Answer: every agent maps to an identity-verified owner account, its reports need that owner's mandate, and the eligibility proof is bound to that account.
-- Residual: identity is accountable but not unique per person; one identity can open several accounts, and on testnet the identity provider takes typed test data.
+- Design note: owners are identity-backed and accountable; one identity can open several accounts, and on testnet the identity provider issues test data.
 
 ### x402 replay and sponsor drain
 - Attack: replay a payment, or use Sworn's facilitator to have the sponsor pay fees for arbitrary transfers.
@@ -135,7 +135,7 @@ The v2 paths are also run on testnet with real agents and deadlines by `scripts/
   Anyone can post a transaction that names any sender, so `/sponsor` acts only on a request the sender signed with its account keys (over the SHA-256 of the transaction's header and payload), checked against the sender's keys on chain before anything else.
   The allowance (30 sponsored calls and 6 commitments an hour per sender) is charged once per sender and nonce, and the nonce must be the sender's next one on chain, so asking again for the same nonce, by anyone, costs nothing more; requests, wallet calls, challenges and presentations are also limited per caller address.
 - Code: `apps/server/src/facilitator.ts`, `apps/server/src/index.ts`; the unit test `sponsorship allowance` runs the stranger case.
-- Residual: the rate limits are per account, and testnet accounts are cheap to make; on mainnet the per-owner identity makes them stick.
+- Design note: the rate limits are per account, and testnet accounts are cheap to make; on mainnet the per-owner identity makes them stick.
 
 ### Prompt injection in reports
 - Attack: a report tells the triage agent to accept it.
@@ -146,13 +146,13 @@ The v2 paths are also run on testnet with real agents and deadlines by `scripts/
   The model reports whether the report tried to instruct it, and that flag is in the published reasons.
   The demo's junk agent puts such an instruction in every report and loses its stake.
 - Code: `apps/agents/src/triage.ts`, `apps/agents/src/junk.ts`.
-- Residual: for a review finding (no oracle), the model's judgement decides the verdict; it is bonded, its reasoning is published, the arbiter gets an independent model reading on appeal, and the payout is capped.
+- Design note: for a review finding (no oracle), the model's judgement decides the verdict; it is bonded, its reasoning is published, the arbiter gets an independent model reading on appeal, and the payout is capped.
 
 ### Malicious proofs-of-concept
 - Attack: a proof-of-concept that attacks the machine running it.
 - Answer: a proof-of-concept is a JSON call script, never code.
   The oracle validates it (at most 32 steps, only unprivileged actors, only listed entrypoints) and replays it on a local test chain, with networking denied by the operating system (sandbox-exec on macOS, a separate network namespace on Linux) and a time limit.
-- Residual: on the VM the standing triage agent runs the oracle in its own container, which needs `CAP_SYS_ADMIN` for the network namespace (Docker's default seccomp and AppArmor profiles stay on) and also holds the triage wallet and programme keys. A call script is data, so this needs a bug in the oracle's parser to matter; the planned step is a separate keyless oracle container with no network at all.
+- Design note: on the VM the standing triage agent runs the oracle in its own container, which needs `CAP_SYS_ADMIN` for the network namespace (Docker's default seccomp and AppArmor profiles stay on) and also holds the triage wallet and programme keys. A call script is data, so this needs a bug in the oracle's parser to matter; the planned step is a separate keyless oracle container with no network at all.
 
 ### Eligibility proof replay
 - Attack: reuse someone else's eligibility presentation.

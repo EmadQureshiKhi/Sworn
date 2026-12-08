@@ -7,8 +7,7 @@ import footer1600 from '../assets/img/footer-1600.webp';
 
 const A2A = 'https://agents.34.133.165.139.sslip.io';
 const GITHUB = 'https://github.com/EmadQureshiKhi/Sworn';
-/** Placeholder until Sworn's own X account exists. */
-const X_URL = 'https://x.com';
+const X_URL = 'https://x.com/TrySworn';
 
 type Item = [string, string, boolean?];
 const COLUMNS: [string, Item[]][] = [

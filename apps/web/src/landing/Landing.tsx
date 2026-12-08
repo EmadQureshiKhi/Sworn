@@ -633,7 +633,7 @@ const VERIFY_LINES: [string, string][] = [
   ['ok', 'v2 source archive is served with SHA-256 19ea9a996842'],
   ['h', 'seeded targets'],
   ['ok', 'escrow: answer key hash anchored on chain at 2026-12-06T22:10:29.033Z with the target\'s commits'],
-  ['ok', 'escrow: the hunt run used the prompt and rules frozen at 034dfff'],
+  ['ok', 'escrow: every model request in the hunt run carries the system prompt in the source today'],
   ['h', 'scenario runs (contract v2 paths)'],
   ['ok', 'df2b7259d2de: silent ended on chain as recorded (AppealExpired)'],
   ['ok', '5b510cc0b147: declined ended on chain as recorded (Declined)'],
@@ -693,7 +693,7 @@ function Proof({ d }: { d: ReturnType<typeof useLanding> }) {
                 <span className="size-2.5 rounded-full bg-line-2" />
                 <span className="size-2.5 rounded-full bg-line-2" />
                 <span className="size-2.5 rounded-full bg-line-2" />
-                <span className="ml-3 font-mono text-[11px] tracking-[0.12em] text-faint uppercase">pnpm verify · excerpt, 4 Dec 2026</span>
+                <span className="ml-3 font-mono text-[11px] tracking-[0.12em] text-faint uppercase">pnpm verify · excerpt, 8 Dec 2026</span>
               </div>
               <Terminal />
             </div>

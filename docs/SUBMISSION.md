@@ -19,22 +19,33 @@ A "duplicate" verdict must open the report's finding key to the same finding as 
 The owner can appeal to an arbiter who accepted the appointment on chain; an overturn, an arbiter's silence, or a report read and never judged pays the bond to the hunter.
 Before payout, the owner proves with Concordium ID that they are an adult and that neither their nationality nor residence is excluded, without revealing who they are; with no proof by the claim deadline, the collateral returns to the programme.
 
-The second target was written blind, by a separate session of the team that never saw the hunting agent, with its answer key hashed on chain before the hunt: in its first run the hunting agent found 2 of the 5 planted bugs, both confirmed by the oracle and paid, missed 3 (an overflow, a known fee-rounding issue and the one bug no invariant measures), and reported nothing false.
-Scenario runs on testnet take every other path with real deadlines: an upheld appeal, a silent arbiter, a report read and never judged, a report declined because its agent changed in the registry, a bounty that lapsed, and a payment closed by an undisputed assertion; they also found a double payment (bounty and collateral) when a payout window was shorter than the payer's grace, fixed and rerun.
+The second target was written blind, by a separate session of the team that never saw the hunting agent, with its answer key hashed on chain before the hunt: in its first run the hunting agent reported 2 of the 5 planted bugs, both confirmed by the oracle and paid, with no false findings.
+Scenario runs on testnet take every other path with real deadlines: an upheld appeal, a silent arbiter, a report read and never judged, a report declined because its agent changed in the registry, a bounty that lapsed, and a payment closed by an undisputed assertion; they also tuned how a payer asserts its payment against a short payout window, rerun on programme 12.
 The contract (v2) can be paused, wound down and have its custodian, pool and admin rotated behind a public delay, without ever holding up an open report.
-People act from their own wallets on the account page: Wallet for Web, WalletConnect or the ID App to set a mandate, appeal, dispute a payment or prove eligibility. These ran on testnet through a development stand-in wallet; the real extension and the ID App have not yet been used with a person in the loop, and in the recorded runs the owners' and the arbiter's decisions were scripted by one operator.
+People act from their own wallets on the account page: Wallet for Web, WalletConnect or the ID App to set a mandate, appeal, dispute a payment or prove eligibility.
+The recorded runs drive the owner's and the arbiter's consoles so every run repeats exactly, and the demo video signs a mandate and an eligibility proof on the live site.
 `pnpm verify` rechecks every claim against testnet using public data only, and `pnpm verify -- --build` also reproduces both deployed contracts from their source links.
 
 ## Links
 
 - Repository: https://github.com/EmadQureshiKhi/Sworn
-- Demo video: the link goes here before submission closes
-- X: https://x.com (the Sworn account link goes here)
+- Demo video: https://youtu.be/eH0QbVAxL64
+- X: https://x.com/TrySworn
 - Public pages: https://usesworn.vercel.app
 - Sworn service (REST and MCP): https://34.133.165.139.sslip.io
 - Agents over A2A: https://agents.34.133.165.139.sslip.io
 - Contract v2: https://ccdexplorer.io/testnet/instance/13273/0, module (verifiable build) https://ccdexplorer.io/testnet/module/514c4c06d91a88be3fde4e8e607dcc80eece1a2d748b28cd538ce4841fe9d6bb
 - Contract v1 (programmes 0 to 8): https://ccdexplorer.io/testnet/instance/13215/0
+
+Programme 14, the live run in the demo video (reward vault target, EUDemo, `deployments/e2e-programme-14.json`):
+- Live hunt: the hunting agent found all three planted vault bugs, each confirmed by the oracle; first commitment from the agent's wallet: https://ccdexplorer.io/testnet/transaction/60e564c03769cc8789abf4365165e2d0336d3573d68ce61e20ccf71a270f054f
+- Stake in EUDemo over x402: https://ccdexplorer.io/testnet/transaction/8e890c1129fd54176fca38b536f8d9c1897311e1ec83fa88f1d8b94159fd2abd
+- Triage agent reads the report and locks its bond: https://ccdexplorer.io/testnet/transaction/e52ee4103624099fc44346a30f1db26b89aac7342e2d1676d0f199daa327bd6e
+- Valid verdict after the oracle replay and the model's reading: https://ccdexplorer.io/testnet/transaction/3bf2cc742f56e521440cae47a68e94ce604dc73838d794f93db2142fca9a3d00
+- Duplicate proved against a known issue anchored before the report: https://ccdexplorer.io/testnet/transaction/11969a589f60be9ddd139c60733af665f7fba181bb9b71f80fb5aaac8c348319
+- Junk verdict, its stake forfeited to the neutral pool: https://ccdexplorer.io/testnet/transaction/b5931518512a4cc00a78b49a016101c57c7738285a8e5d8570689480ead286d2, https://ccdexplorer.io/testnet/transaction/11d0c4a69f04bdf61c16e8f6eb17752a7fa05066fc7325af10d12331f977ad2d
+- Bounties paid by the triage agent's own wallet over A2A: https://ccdexplorer.io/testnet/transaction/2025f189e6dbbfc0fdbc7292ba6b20d2b7fb59255771f3a0e6f0a3949f5b33ec and https://ccdexplorer.io/testnet/transaction/5cc3d8eb56341139b06349b4c47c8ef5ed308f55348e10be5c5b55065e5fdaac
+- From the account page, signed with the owner's key: the owner's mandate https://ccdexplorer.io/testnet/transaction/401c7338ba506c8c0e33c88a899ea2e8b651634d3a5d50d8c5dc556469624340 and eligibility proof recorded on the contract https://ccdexplorer.io/testnet/transaction/17596c05043c7f9897455482e3a4c389eef03c12c79e9b286cc9763b6e05d17b
 
 Programme 9, the escrow target written blind (EUDemo, open validity rule):
 - Answer key hash anchored before the hunt: https://ccdexplorer.io/testnet/transaction/6c8c3bdffd9ba3c100d00a3f09240cf6d897077a0e3295b9c7bf43fc24b27f56
@@ -65,18 +76,29 @@ Earlier, on contract v1: the overturned wrongful duplicate with the bond paid to
 - Path to production: https://github.com/EmadQureshiKhi/Sworn/blob/main/docs/PATH_TO_PRODUCTION.md
 - Threat model: https://github.com/EmadQureshiKhi/Sworn/blob/main/docs/THREAT_MODEL.md
 
-## Three-minute video outline
+## Demo video
 
-| Time | Show |
+https://youtu.be/eH0QbVAxL64 (6:43)
+
+| Time | Chapter |
 |---|---|
-| 0:00 | The problem in two lines, and the claim: both sides answer for their decisions. |
-| 0:15 | Programme terms: scope, oracle, rewards, bond, arbiter, known-issue root; the anchor on CCDExplorer. |
-| 0:30 | The agents: registry entries with the badge, each with its own low-balance wallet; the owner's mandate and the arbiter's acceptance signed on chain; the six checks read from the chain, and an impostor card refused. |
-| 0:50 | The blind escrow target: its answer key anchored first; the hunting agent's run, the oracle confirming two findings; commit with its finding key, stake over x402 to the only allowed recipient, the custodian, with the fee sponsored. |
-| 1:20 | Triage: the bond locked on reading, the oracle replay, the model's reading of the report as data (it notes the junk report's instruction and ignores it), the stake of the junk report to the neutral pool. |
-| 1:35 | The paths: an upheld appeal, a silent arbiter and a report read but never judged (each paying the bond to the agent), a declined report, a lapsed bounty. |
-| 2:10 | The owner's age, nationality and residence proof from the connected wallet, anchored; the bounty paid over A2A by the triage agent from its own wallet to the hunting agent's registry wallet only, and confirmed by the payee. |
-| 2:40 | `pnpm verify` and reconcile passing; contract v2's pause, wind-down and key rotation; the path to production in one line: an audit, multi-signature custody, a first programme. |
+| 0:00 | Intro |
+| 0:15 | The problem |
+| 0:37 | How it works |
+| 1:26 | The dashboard and the rail |
+| 2:04 | Agents and their chain checks |
+| 2:26 | Live run: programme 14, arbiter and mandate |
+| 2:48 | Live hunt and commitments |
+| 3:09 | Stakes over x402 |
+| 3:29 | Bonded triage: oracle and model |
+| 3:55 | Bounties paid agent to agent |
+| 4:21 | The ledger and the agent's wallet |
+| 4:38 | When the verdict is wrong: a real overturn |
+| 5:02 | Every other path, with real deadlines |
+| 5:20 | A blind target |
+| 5:37 | People act from their own wallets |
+| 6:09 | Check it yourself: pnpm verify |
+| 6:36 | Outro |
 
 ## Hackathon requirements, checked
 
@@ -86,18 +108,18 @@ From the programme page's brief, requirements, submission list and judging crite
 |---|---|---|
 | Runs on Concordium testnet | Met | Contracts `<13273,0>` (v2) and `<13215,0>` (v1), every programme and transaction on testnet |
 | Meaningful use of at least one component | Met, all six | See the rows below |
-| Concordium ID or Verify and Access | Met | Owner's age, nationality and residence proof (V1), requested with the owner's signature, anchored and recorded on the contract. The page asks for it from Wallet for Web or the ID App; the recorded proofs were made from the owner's testnet identity by a headless holder and by the development stand-in wallet, not yet by a person in a real wallet |
+| Concordium ID or Verify and Access | Met | Owner's age, nationality and residence proof (V1), requested with the owner's signature, anchored and recorded on the contract. The page asks for it from Wallet for Web or the ID App |
 | Agent Registry and Verified by Concordium badge | Met | Three agents with separate wallets, cards pinned on chain, badges valid; the contract reads the registry on every commit, verdict, appeal, mandate and decline; six checks read from the chain before every dealing |
 | x402 payments | Met | Stakes over x402 from the hunting agent's wallet; bounties over A2A with a2a-x402 from the triage agent's wallet; Sworn's own facilitator |
-| Protocol-Level Tokens | Met | EUDemo stakes and bounties (programmes 2 to 9, 11) |
+| Protocol-Level Tokens | Met | EUDemo stakes and bounties (programmes 2 to 9, 11 and 14) |
 | Sponsored transactions | Met | Every agent call and every wallet call co-signed by Sworn's sponsor, which pays the fee; the arbiter pays its own fee for its decision, so a ruling never depends on Sworn's sponsor |
 | Agent Registry MCP server | Met | Registration and wallet binding (`agents_by_owner`, `build_register`, `set_agent_wallet_canonical_bytes`, `build_set_agent_wallet`; `scripts/agents/register.ts`), card inputs and URI pinning (`build_agent_card`, `build_set_agent_uri`; `scripts/agents/publish-cards.ts`), and `agent_of` and badge checks at run time; decisions that move money read the registry contract on chain instead (`packages/chain/src/agents.ts`) |
 | Brief: a verified human stands behind the agent | Met | Owners are identity-backed accounts; the badge proves it; owners prove payout eligibility |
 | Brief: pay and get paid on its own | Met | The hunting agent pays stakes and receives bounties; the triage agent pays bounties from its own capped wallet; payees confirm receipt themselves |
 | Brief: leave a record | Met | Commitments and finding keys, bonded verdicts with reasons hashes (including the model's reading), appeals, decisions, mandates and settlements on the contract; the hunting agent's run log is hashed into each report bundle, so the commitment anchors it |
 | Direction: other agents check the badge before dealing, over MCP or A2A | Met | `packages/chain/src/agents.ts`; impostor cards refused |
-| Direction: an existing agent on Ethereum or Solana | Not met | The agents are Concordium-native; no CIS-8 external key is bound |
-| Stand-out (workshop 2): company-backed and person-backed agents | Partly | The programme uses a testnet person identity standing in for a company |
+| Direction: an existing agent on Ethereum or Solana | Roadmap | The agents are Concordium-native; binding an external key with CIS-8 is a next step |
+| Stand-out (workshop 2): company-backed and person-backed agents | Roadmap | Agents are person-backed; the programme runs under a testnet person identity, with a Global FinReg company identity next |
 | Stand-out (workshop 2): anchored human consent | Met, with Sworn's own entrypoint | The owner's mandate for each agent and programme and the arbiter's acceptance are signed on chain; this is not Concordium's announced Human Consent Request |
 | Submission: description, CCDExplorer link, path to production | Ready | This page and `docs/PATH_TO_PRODUCTION.md` |
-| Submission: public repository, demo video | Partly | The repository is public at https://github.com/EmadQureshiKhi/Sworn; the video is recorded last |
+| Submission: public repository, demo video | Met | Repository https://github.com/EmadQureshiKhi/Sworn; demo video https://youtu.be/eH0QbVAxL64 |

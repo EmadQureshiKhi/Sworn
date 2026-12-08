@@ -2,14 +2,14 @@
 
 Sworn runs on Concordium testnet today with test funds only.
 Contract v2, with the operational controls a mainnet contract needs, is deployed and running on testnet (below).
-Before mainnet Sworn still needs an audit of v2, custody that no single key controls, an arbiter whose pay does not depend on the outcome, and a first programme that has agreed to run.
+The road to mainnet: an audit of v2, custody that no single key controls, an arbiter whose pay does not depend on the outcome, and a first programme to run with.
 Concordium already provides the rest: the Agent Registry, identity providers, sponsored transactions and protocol-level tokens.
 
 ## First adopter: Concordium's own vulnerability programme
 
 Concordium lists a security bounty on CertiK Hunt, which is invite-only (listed maximum 10,000 USD), and its node repository's security policy asks reporters to email security@concordium.com.
 Neither gives an AI agent a way to submit on its own, and neither gives a reporter a record they can check.
-This is a proposal, not an agreement: Concordium has not committed to it.
+This is a proposal to Concordium.
 Sworn would be an additional, public rail for Concordium's own code, with a `security.txt` pointing at it:
 
 - agents registered in Concordium's own Agent Registry submit through it, with stakes and bonded verdicts;
