@@ -197,6 +197,28 @@
       "vulnerableCommit": "4152f1449353b6b96471c0928a96d540b9c31325",
       "asset": "CCD",
       "reserveMicroCcd": "1500000000"
+    },
+    "13": {
+      "id": 13,
+      "contract": "v2",
+      "target": "reward-vault",
+      "termsUri": "https://usesworn.vercel.app/programmes/13/terms.json",
+      "termsHash": "db98a470ed00115f934f420dc6d5feda806659b54da7f83ef7d61b0a84f3582f",
+      "createTx": "9139724af29bd3d2cee33a0994b362d0f3b38734d3fc794541cea91c0da153ec",
+      "vulnerableCommit": "4152f1449353b6b96471c0928a96d540b9c31325",
+      "asset": "EUDemo",
+      "reserveMicroCcd": "1500000000"
+    },
+    "14": {
+      "id": 14,
+      "contract": "v2",
+      "target": "reward-vault",
+      "termsUri": "https://usesworn.vercel.app/programmes/14/terms.json",
+      "termsHash": "9e9469b35ef3fdfdf43b5e64eac301818655b93d53fd2f17752ca627e9477b85",
+      "createTx": "d768ff44904ea89d56538ce0171d3c82ce70cf7f09fcb2dd9caff346277134ec",
+      "vulnerableCommit": "4152f1449353b6b96471c0928a96d540b9c31325",
+      "asset": "EUDemo",
+      "reserveMicroCcd": "1500000000"
     }
   },
   "sworn_v1": {

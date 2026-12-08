@@ -3,6 +3,8 @@
  * the Sworn calls the account page asks for, and builds Verify and Access proofs from that account's own testnet
  * credential, so the page can be tested end to end on testnet without the browser extension.
  * Listens on 127.0.0.1 only and accepts requests only from the local dev server. Keys stay in this process.
+ * STANDIN_ORIGINS adds origins (comma separated) for a recording browser that injects a stand-in provider into the
+ * public site; the browser must also grant that origin local-network access.
  *
  * Usage: tsx dev/standin-signer.ts            (roles: hunter = the hunting agent's owner, programme)
  */
@@ -13,7 +15,7 @@ import { CredentialRegistrationId, Transaction, VerifiablePresentationV1, Verifi
 import { account, blockItemHash, grpc, hdWallet, loadIdentity, signerFor } from '@sworn/chain';
 
 const ROLES = new Set(['hunter', 'programme']);
-const ORIGINS = new Set(['http://localhost:5173', 'http://127.0.0.1:5173']);
+const ORIGINS = new Set(['http://localhost:5173', 'http://127.0.0.1:5173', ...(process.env.STANDIN_ORIGINS ?? '').split(',').filter(Boolean)]);
 const app = express();
 app.use(express.json({ limit: '1mb' }));
 app.use((req, res, next) => {
@@ -21,6 +23,8 @@ app.use((req, res, next) => {
   if (origin && !ORIGINS.has(origin)) return void res.status(403).json({ error: 'only the local dev server may use the stand-in signer' });
   if (origin) res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Access-Control-Allow-Headers', 'content-type');
+  // A public https page calling 127.0.0.1 is a private-network request: Chrome asks for this in the preflight.
+  if (req.headers['access-control-request-private-network']) res.setHeader('Access-Control-Allow-Private-Network', 'true');
   if (req.method === 'OPTIONS') return void res.sendStatus(204);
   next();
 });
