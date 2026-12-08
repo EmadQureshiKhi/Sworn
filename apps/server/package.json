@@ -1,0 +1,22 @@
+{
+  "name": "@sworn/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Sworn service: REST and MCP for agents, x402 facilitator with sponsored fees, encrypted inbox, custodian worker, eligibility verifier.",
+  "dependencies": {
+    "@concordium/web-sdk": "12.1.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@sworn/chain": "workspace:*",
+    "@x402/concordium": "2.33.0",
+    "@x402/core": "2.33.0",
+    "@x402/express": "2.33.0",
+    "express": "5.3.0",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.7"
+  }
+}
