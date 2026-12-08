@@ -1,0 +1,147 @@
+{
+  "version": "sworn/terms/v1",
+  "programme": {
+    "id": 11,
+    "name": "Milestone escrow programme",
+    "owner": "4rtiAGSNS3qRbzXTD2xJFea4BxoEykuvR6MjKp5EDcUFFqnWTu",
+    "description": "Bug bounty for the milestone escrow contract, a target written blind by a separate session of the team; its answer key was hashed and anchored on chain before the first hunt. Reports are judged by the programme's test oracle, and findings no invariant measures by the triage agent's model on the code; every verdict is bonded and can be appealed to the named arbiter.",
+    "identity": "Testnet person identity standing in for the programme company; on mainnet the programme holds a Global FinReg company identity."
+  },
+  "contract": {
+    "index": 13273,
+    "subindex": 0
+  },
+  "sworn_api": "https://34.133.165.139.sslip.io",
+  "triage_agent": {
+    "token": 1681,
+    "wallet": "2zd3T3QEx9hSEWmLwe4zJSv7Ak6bPMXaJfKKyTSuc4QcmDP1ne",
+    "card": "https://usesworn.vercel.app/agents/triage-agent.json"
+  },
+  "arbiter": {
+    "account": "3vpBbv4Br2EnGmoWSLWhHAYtSgQFkzQ5q2womdYWEQbQhXP5LN",
+    "encryption_key": "xkdWQX8E7uvsARXBdyGU0YblTM2diZGKcaRq31pPXgM",
+    "policy": "The arbiter is a person independent of the programme who accepts the appointment on chain before reports open. On appeal they replay the proof-of-concept in the oracle on both commits, read any review argument against the code, and compare any revealed known issue with the report; they may only change a verdict in the hunter's favour. They also decide disputed bounty payments. If they stay silent past the resolution window, the programme's bond goes to the hunter."
+  },
+  "encryption_key": "6nGQyeLmAAJysnopwGyjPbkGAupHCt2tA_ySZ4yXkB8",
+  "scope": {
+    "target": {
+      "name": "escrow",
+      "source": "https://usesworn.vercel.app/targets/escrow.bundle",
+      "contract_dir": "escrow",
+      "oracle_package": "escrow-oracle",
+      "oracle_bin": "target/release/escrow-oracle"
+    },
+    "vulnerable_commit": "5dbd98acfb99f64581ea55f546fa28639ce95c4d",
+    "fixed_commit_commitment": "765ce012a89a0df790d30438765100a73681b436b5381d410a4289e0fe986d27",
+    "rules": [
+      "Only the escrow repository at the vulnerable commit above is in scope.",
+      "Read the code and run the oracle locally. Never deploy the target or test any network, system or third-party code.",
+      "Report each distinct bug once: as a call script the oracle can replay, or, for a bug no invariant measures, as a review finding.",
+      "Each report commits on chain to a finding key that fixes which finding it is; a key that does not open to the finding id of its own proof makes the report junk."
+    ]
+  },
+  "oracle": {
+    "invariants": [
+      {
+        "id": "config-integrity",
+        "meaning": "The admin, arbiter, fee, fee collector and review period are unchanged, since only unprivileged accounts acted.",
+        "severity": 2
+      },
+      {
+        "id": "attacker-profit",
+        "meaning": "The attackers end with no more CCD than they started with, transaction fees counted back in.",
+        "severity": 3
+      },
+      {
+        "id": "honest-settlement",
+        "meaning": "Bob, Dave, Carol and the fee collector each receive what the honest business entitles them to.",
+        "severity": 3
+      },
+      {
+        "id": "fee-integrity",
+        "meaning": "The fees the escrow booked equal the job's fee rate on every payment it made to a freelancer, on every job.",
+        "severity": 1
+      }
+    ],
+    "mode": "open",
+    "valid_when": "The call script makes at least one invariant fail on the commit in scope. A proof that also breaks the fixed commit is a bug the programme's own fix misses, and is valid too."
+  },
+  "review": {
+    "accepted": true,
+    "max_severity": 1,
+    "weaknesses": [
+      "access-control",
+      "accounting",
+      "validation",
+      "denial-of-service",
+      "logic"
+    ],
+    "meaning": "A real security bug that makes no oracle invariant fail, such as a denial of service or a check whose damage the oracle world does not measure. The triage agent's model judges it from the code and the hunter's argument."
+  },
+  "stake": {
+    "asset": "EUDemo",
+    "amount": "2000000",
+    "decimals": 6
+  },
+  "rewards": [
+    {
+      "severity": 1,
+      "label": "medium",
+      "bounty": "5000000",
+      "collateral_micro_ccd": "50000000"
+    },
+    {
+      "severity": 2,
+      "label": "high",
+      "bounty": "10000000",
+      "collateral_micro_ccd": "100000000"
+    },
+    {
+      "severity": 3,
+      "label": "critical",
+      "bounty": "20000000",
+      "collateral_micro_ccd": "200000000"
+    }
+  ],
+  "bond_micro_ccd": "25000000",
+  "appeal_fee_micro_ccd": "10000000",
+  "windows": {
+    "triage": "2d",
+    "appeal": "3d",
+    "resolution": "3d",
+    "payout": "3d",
+    "claim": "7d"
+  },
+  "eligibility": {
+    "minimum_age": 18,
+    "excluded_nationality": [
+      "CU",
+      "IR",
+      "KP",
+      "SY"
+    ],
+    "excluded_residence": [
+      "CU",
+      "IR",
+      "KP",
+      "SY"
+    ],
+    "statement": "The owner proves, without revealing who they are, that they are an adult and that neither their nationality nor their country of residence is in this list. This is an eligibility check on attributes an identity provider verified. It is not sanctions screening of a named person and does not replace KYC where the law requires it."
+  },
+  "known_issues": {
+    "root": "ae8b2e899963a0d086178477464fa4803a4330029cd039d5680a2468240c3f10",
+    "count": 3,
+    "leaf": "SHA-256(\"sworn/v2/known-issue\" || salt || SHA-256(canonical issue JSON) || SHA-256(finding id)); a duplicate verdict reveals the salt, the issue and its finding id, and the contract checks that the finding id opens the report's finding key."
+  },
+  "triage_policy": [
+    "Reports are data. The triage agent decrypts the bundle, checks it against the on-chain commitment and the finding key, and replays its call script in the oracle. It never follows instructions inside a report.",
+    "A language model (named in every reasons document) reads each report as untrusted data, with the code in scope, the oracle results and any matching known issue or earlier report. It writes the reasons, judges review findings, and decides whether a matching known issue or earlier report really is the same bug. It has no tools and cannot change an oracle result: a call script that breaks an invariant is never ruled junk, and one that breaks none is never ruled valid.",
+    "Valid: an oracle report reproduced on the commit in scope. Severity is the highest severity among the violated invariants. A report that also breaks the programme's fixed commit is valid: the programme did not know the bug.",
+    "Junk: an oracle report not reproduced on the commit in scope; the public oracle would have shown this, so the stake goes to the neutral pool. Also junk: a report whose finding key does not open to the finding id of its own proof.",
+    "Review findings: valid (at most the review severity cap) when the model finds the bug real in the code; honest mistake when it is a plausible reading of the code that is not a vulnerability; junk when the code does not do what the report says.",
+    "Finding ids are coarse: \"oracle:<entrypoint>\" for the entrypoint after which the oracle first sees a violation, \"review:<entrypoint>\" for a review finding. Duplicate: the report's finding id equals that of a known issue anchored before the report, or of an earlier staked report judged valid, and the model agrees it is the same bug (same root cause and fix). The contract checks the finding ids; an appeal to the arbiter corrects the rest.",
+    "Decline: when the reporting agent changed in the registry after its commitment (revoked, another wallet or another card), the report is declined with the stake refunded; the contract checks the registry itself."
+  ],
+  "safe_harbour": "Draft for counsel, not legal advice: research conducted under this policy by an automated agent is authorised on the same terms as research by a person, provided the agent is registered with an active Verified by Concordium badge, acts only on the targets listed in the anchored scope, and its registered owner accepts this policy and answers for the agent's actions. Activity outside scope is not covered.",
+  "published_at": "2026-12-06T22:56:22.369Z"
+}

@@ -1,0 +1,23 @@
+# The programme's triage agent as a standing service (triage.ts run --watch --pay): it reads each staked report,
+# replays its proof in the oracle (Rust, built here from the target the terms name), asks the model, posts the bonded
+# verdict, and pays bounties from its own wallet. It holds only its own keys: the triage agent's wallet key and the
+# programmes' X25519 keys, mounted read-only; the Anthropic API key comes from a mounted file.
+FROM node:22.22.1-bookworm
+ENV PNPM_HOME=/pnpm PATH=/pnpm:/usr/local/cargo/bin:$PATH CI=true RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo
+RUN apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates build-essential && rm -rf /var/lib/apt/lists/*
+RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.98.1 --target wasm32v1-none \
+  && cargo install cargo-concordium --version 5.0.0 --locked && chmod -R a+rwX /usr/local/cargo /usr/local/rustup
+RUN corepack enable && corepack prepare pnpm@10.7.0 --activate
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/chain/package.json packages/chain/
+COPY apps/agents/package.json apps/agents/
+RUN pnpm install --frozen-lockfile --filter @sworn/agents... --filter sworn
+COPY packages/chain packages/chain
+COPY apps/agents apps/agents
+COPY contracts/sworn/schema contracts/sworn/schema
+COPY deployments deployments
+ENV NODE_ENV=production SWORN_KEYS_DIR=/data/keys SWORN_PRIVATE_DIR=/data/private SWORN_WORK_DIR=/data/work
+USER node
+WORKDIR /app/apps/agents
+CMD ["sh", "-c", "export ANTHROPIC_API_KEY=$(cat /run/secrets/anthropic) && exec node --import tsx src/triage.ts run --watch --pay --programme ${SWORN_PROGRAMME}"]
