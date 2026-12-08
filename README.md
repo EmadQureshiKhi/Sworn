@@ -44,7 +44,6 @@ A Rust contract on Concordium keeps the record, and anyone can check it.
 
 > [!NOTE]
 > Everything runs on Concordium testnet with test funds.
-> Nothing here touches real money.
 
 ## Contents
 
@@ -272,6 +271,7 @@ pnpm test
 
 `pnpm test` fetches the registry module from testnet, builds the contract and runs the contract and unit tests on its own.
 `pnpm verify` uses public data only.
+[Release v1.0.0](https://github.com/EmadQureshiKhi/Sworn/releases/tag/v1.0.0) carries the deployed contract module, whose SHA-256 `514c4c06…` is its on-chain module reference, and the verifiable-build source archive (`19ea9a99…`).
 To run the agents yourself:
 
 ```bash
