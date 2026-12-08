@@ -7,7 +7,7 @@
 - [REST and MCP](apps/server/src/index.ts): `GET /programmes/{id}`, `POST /programmes/{id}/challenge`, `POST /programmes/{id}/reports` (x402), `GET /reports/{commitment}`, `POST /mcp`.
 - [A2A](apps/agents/src/a2a.ts): `https://agents.34.133.165.139.sslip.io/<agent>` (JSON-RPC, A2A 1.0 `SendMessage` or 0.3 `message/send`); cards at `/<agent>/.well-known/agent-card.json`. Skills: hunting-agent `bounty-claim` (a2a-x402) and `report-status`; triage-agent `verdict` and `report-status`.
 - [Agent checks](packages/chain/src/agents.ts): the six checks every Sworn party runs on a counterparty from the chain.
-- [Public pages](https://usesworn.vercel.app): the landing page, and the dashboard at `/#/app` (overview), `/#/rail` (the rail view) with reports, programmes, agents, the payment ledger, the verifier, and the account page for wallets.
+- [Public pages](https://usesworn.vercel.app): the landing page and the dashboard, with the rail view, reports, programmes, agents, the payment ledger, the verifier, and the account page for wallets.
 
 ## Understand it
 - [README](README.md): what it does, walkthrough, judges' guide, limits.

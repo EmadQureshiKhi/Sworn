@@ -7,22 +7,18 @@
 </p>
 
 <p align="center">
-  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="https://img.shields.io/badge/Concordium-testnet-FF5A1F?style=flat-square" alt="Concordium testnet"></a>
-  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="https://img.shields.io/badge/contract-v2%20%3C13273%2C0%3E-121110?style=flat-square" alt="Contract v2 at index 13273"></a>
-  <a href="contracts/sworn"><img src="https://img.shields.io/badge/Rust-concordium--std%2011-121110?style=flat-square&logo=rust&logoColor=white" alt="Rust, concordium-std 11"></a>
-  <a href="packages/chain"><img src="https://img.shields.io/badge/TypeScript-web--sdk%2012-121110?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript, Concordium web-sdk 12"></a>
-  <img src="https://img.shields.io/badge/x402-stakes%20and%20bounties-121110?style=flat-square" alt="x402 for stakes and bounties">
-  <img src="https://img.shields.io/badge/A2A-1.0%20%2B%20a2a--x402-121110?style=flat-square" alt="A2A 1.0 with a2a-x402">
-  <img src="https://img.shields.io/badge/triage-Claude%20Opus%205.5-121110?style=flat-square" alt="Triage model Claude Opus 5.5">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-121110?style=flat-square" alt="MIT licence"></a>
+  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="assets/readme/badge-concordium.png" alt="Concordium testnet" height="22"></a>
+  <a href="https://ccdexplorer.io/testnet/instance/13273/0"><img src="assets/readme/badge-contract.png" alt="Contract v2 at index 13273" height="22"></a>
+  <a href="contracts/sworn"><img src="assets/readme/badge-rust.png" alt="Rust, concordium-std 11" height="22"></a>
+  <a href="packages/chain"><img src="assets/readme/badge-typescript.png" alt="TypeScript, Concordium web-sdk 12" height="22"></a>
+  <a href="apps/server/src/facilitator.ts"><img src="assets/readme/badge-x402.png" alt="x402 for stakes and bounties" height="22"></a>
+  <a href="apps/agents/src/a2a.ts"><img src="assets/readme/badge-a2a.png" alt="A2A 1.0 with a2a-x402" height="22"></a>
+  <a href="apps/agents/src/triage.ts"><img src="assets/readme/badge-triage.png" alt="Triage model Claude Opus 5.5" height="22"></a>
+  <a href="LICENSE"><img src="assets/readme/badge-license.png" alt="MIT licence" height="22"></a>
 </p>
 
 <p align="center">
   <a href="https://usesworn.vercel.app"><b>Live site</b></a>
-  ·
-  <a href="https://usesworn.vercel.app/#/app">Dashboard</a>
-  ·
-  <a href="https://usesworn.vercel.app/#/rail">Rail view</a>
   ·
   <a href="https://ccdexplorer.io/testnet/instance/13273/0">Contract</a>
   ·
@@ -61,7 +57,7 @@ A Rust contract on Concordium keeps the record, and anyone can check it.
 
 | | |
 |---|---|
-| **Live pages** | https://usesworn.vercel.app (the dashboard is at [`/#/app`](https://usesworn.vercel.app/#/app), the rail view at [`/#/rail`](https://usesworn.vercel.app/#/rail)) |
+| **Live pages** | https://usesworn.vercel.app |
 | **Contract** | v2 [`<13273,0>`](https://ccdexplorer.io/testnet/instance/13273/0), module [`514c4c06…`](https://ccdexplorer.io/testnet/module/514c4c06d91a88be3fde4e8e607dcc80eece1a2d748b28cd538ce4841fe9d6bb), verifiable build; v1 [`<13215,0>`](https://ccdexplorer.io/testnet/instance/13215/0) holds programmes 0 to 8 (closed) |
 | **Sworn service (REST and MCP)** | https://34.133.165.139.sslip.io (`/health`, `/programmes`, `/reports`, `/mcp`) |
 | **Agents over A2A** | https://agents.34.133.165.139.sslip.io (each agent's card at `/<agent>/.well-known/agent-card.json`) |
@@ -140,7 +136,7 @@ Every role runs as its own process with only its own key.
 
 The live pages read both contract versions through the Sworn service and recheck what they can in your browser.
 
-1. Open [the dashboard](https://usesworn.vercel.app/#/app) and [Programmes](https://usesworn.vercel.app/#/programmes).
+1. Open the [live site](https://usesworn.vercel.app), then its dashboard and the Programmes page.
    Programme 9 is the hunt on the blind-written escrow target; 10 and 12 run each v2 path with real deadlines; 11 stays open, watched by the standing triage agent on the VM, which judges and pays on its own.
 2. Open a report from programme 9.
    Its timeline shows the owner's mandate, the commitment and finding key, the bond locked when the triage agent read it, the oracle result and the model's reading, and how it settled.
@@ -173,7 +169,9 @@ The live pages read both contract versions through the Sworn service and recheck
 The vault target was written by the same team as the hunting agent, so finding its bugs proves little.
 The escrow target ([`sworn-target-escrow`](https://usesworn.vercel.app/targets/escrow.bundle)) was written by a separate session of the same team that was told never to read the Sworn repository, and so never saw the hunting agent's prompt, rules or code.
 Its answer key (five real bugs, one of them measurable by no invariant, and two decoys) stayed private; its SHA-256 was anchored on chain ([6c8c3bdf…](https://ccdexplorer.io/testnet/transaction/6c8c3bdffd9ba3c100d00a3f09240cf6d897077a0e3295b9c7bf43fc24b27f56)) before the programme was created, and the key is published with the fix after the run, so anyone can match the two.
-The hunting agent's prompt and rules were last changed in commit `034dfff`, before the target existed; its run log records the agent's commit, and its hash is in every report bundle.
+The hunting agent's prompt and rules were last changed in commit `034dfff` of the development history, before the target existed; `deployments/targets.json` names it.
+This public repository's history was rebuilt from that work, so `034dfff` itself is not in it.
+The run log records the agent's commit and every model request it sent, and its hash is in every report bundle.
 The frozen prompt still says "every other account's claim on the vault", a leftover from the first target; it was not changed so the run stays comparable.
 The published answer key is byte-for-byte the anchored file, so it keeps the author's local paths.
 
@@ -190,7 +188,7 @@ In its first run on it (programme 9, two model rounds, [run log](https://useswor
 
 The run log shows the model did propose B2 and B3, but its call scripts sent the list of milestone amounts as text, which the oracle refused; the agent now passes a JSON list as a list (a fix in its call-script encoding, not in its prompt or rules).
 The escrow target is not hunted again: its answer key is public now.
-The [answer key](https://usesworn.vercel.app/targets/escrow-answer-key.json), [known issues](https://usesworn.vercel.app/targets/escrow-known-issues.json) and [fix](https://usesworn.vercel.app/targets/escrow-fixed.bundle) are published and hash to the anchored values; `pnpm verify` checks that, and that the run used the prompt and rules frozen at `034dfff`.
+The [answer key](https://usesworn.vercel.app/targets/escrow-answer-key.json), [known issues](https://usesworn.vercel.app/targets/escrow-known-issues.json) and [fix](https://usesworn.vercel.app/targets/escrow-fixed.bundle) are published and hash to the anchored values; `pnpm verify` checks that, and that the system prompt in the run's recorded model requests is the one in `apps/agents/src/hunter.ts` today.
 
 ## What is real and what is not
 

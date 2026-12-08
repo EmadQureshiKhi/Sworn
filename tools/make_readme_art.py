@@ -1036,6 +1036,55 @@ class Hero:
 
 # ---------------------------------------------------------------------------------------------
 
+class Badge:
+    """A README badge drawn in the site's own type and colours, committed as a PNG.
+
+    Third-party badge services reach GitHub through its image proxy, which timed out on every shields.io badge
+    when this repository went public, so the badges are files in the repository like every other figure.
+    """
+    HEIGHT = 22
+
+    def __init__(self, label: str, value: str, accent: bool = False):
+        self.label, self.value, self.accent = label, value, accent
+
+    def render(self, p: Palette) -> Image.Image:
+        f_label, f_value = font("medium", 10), font("mono-medium", 9.5)
+        pad, h = px(8), px(self.HEIGHT)
+        lw = int(textlength(self.label, f_label)) + 2 * pad
+        vw = int(textlength(self.value, f_value)) + 2 * pad
+        width = lw + vw
+        width += width % SCALE
+        image = Image.new("RGBA", (width, h), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        value_fill = p.accent if self.accent else p.page
+        draw.rounded_rectangle((0, 0, width - 1, h - 1), radius=px(RADIUS_CARD), fill=value_fill,
+                               outline=p.accent if self.accent else p.border, width=SCALE)
+        # The label half is the site's second ink, so the badge keeps an edge on GitHub's dark page too.
+        draw.rounded_rectangle((0, 0, lw + px(RADIUS_CARD), h - 1), radius=px(RADIUS_CARD), fill=PAPER["color-ink-2"].strip())
+        draw.rectangle((lw, 0, lw + px(RADIUS_CARD), h - 1), fill=value_fill)
+        if not self.accent:
+            draw.line([(lw, 0), (lw + px(RADIUS_CARD), 0)], fill=p.border, width=SCALE)
+            draw.line([(lw, h - SCALE), (lw + px(RADIUS_CARD), h - SCALE)], fill=p.border, width=SCALE)
+        for text, f, x0, w, colour in ((self.label, f_label, 0, lw, DARK.text), (self.value, f_value, lw, vw, p.text)):
+            # Centre on the cap height of a fixed reference, not on each word's ink, so every badge shares a baseline.
+            box = draw.textbbox((0, 0), text, font=f)
+            ref = draw.textbbox((0, 0), "HX", font=f)
+            draw.text((x0 + (w - (box[2] - box[0])) // 2 - box[0], (h - (ref[3] - ref[1])) // 2 - ref[1]), text, font=f, fill=colour)
+        return image.resize((width // SCALE, h // SCALE), Image.LANCZOS)
+
+
+BADGES = {
+    "concordium": Badge("Concordium", "testnet", accent=True),
+    "contract": Badge("contract", "v2 <13273,0>"),
+    "rust": Badge("Rust", "concordium-std 11"),
+    "typescript": Badge("TypeScript", "web-sdk 12"),
+    "x402": Badge("x402", "stakes and bounties"),
+    "a2a": Badge("A2A", "1.0 + a2a-x402"),
+    "triage": Badge("triage", "Claude Opus 5.5"),
+    "license": Badge("license", "MIT"),
+}
+
+
 def png(image: Image.Image) -> bytes:
     buffer = io.BytesIO()
     image.save(buffer, format="PNG", optimize=True)
@@ -1072,6 +1121,7 @@ def main(argv: list[str]) -> int:
         "settlement.png": Settlement().render(LIGHT),
         "repository.png": Repository().render(LIGHT),
         "tree.png": Tree().render(LIGHT),
+        **{f"badge-{name}.png": b.render(LIGHT) for name, b in BADGES.items()},
     }
     changed = 0
     OUT.mkdir(parents=True, exist_ok=True) if not check else None

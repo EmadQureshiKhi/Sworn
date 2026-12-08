@@ -28,7 +28,7 @@ People act from their own wallets on the account page: Wallet for Web, WalletCon
 ## Links
 
 - Repository: https://github.com/EmadQureshiKhi/Sworn
-- Public pages: https://usesworn.vercel.app (landing), dashboard at https://usesworn.vercel.app/#/app
+- Public pages: https://usesworn.vercel.app
 - Sworn service (REST and MCP): https://34.133.165.139.sslip.io
 - Agents over A2A: https://agents.34.133.165.139.sslip.io
 - Contract v2: https://ccdexplorer.io/testnet/instance/13273/0, module (verifiable build) https://ccdexplorer.io/testnet/module/514c4c06d91a88be3fde4e8e607dcc80eece1a2d748b28cd538ce4841fe9d6bb
