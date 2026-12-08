@@ -7,7 +7,7 @@ let cached: ConcordiumGRPCNodeClient | undefined;
 /** The public node asking us to slow down (HTTP 429 under gRPC). */
 export function isRateLimited(e: unknown): boolean {
   const err = e as { code?: unknown; message?: unknown };
-  return err?.code === 'RESOURCE_EXHAUSTED' || /status code 429/i.test(String(err?.message ?? ''));
+  return err?.code === 'RESOURCE_EXHAUSTED' || /status code 429|429 Too Many Requests|Registry MCP rate limited/i.test(String(err?.message ?? ''));
 }
 
 /** A dropped connection (common after a long idle period) or a rate limit, not an answer from the node. */
@@ -18,9 +18,9 @@ export function isTransient(e: unknown): boolean {
 }
 
 /**
- * Wrap a node client so queries are retried twice on a dropped connection and five times, with longer pauses, on a rate limit. Submissions (`send*`) are not:
- * a lost answer to a send is resolved by the caller from the locally computed transaction hash, never by
- * sending again.
+ * Wrap a node client so queries survive dropped connections and sustained rate limits. Submissions (`send*`)
+ * are not retried: a lost answer to a send is resolved by the caller from the locally computed transaction hash,
+ * never by sending again.
  */
 export function withRetries<T extends object>(client: T, delayMs = 500): T {
   return new Proxy(client, {
@@ -36,8 +36,13 @@ export function withRetries<T extends object>(client: T, delayMs = 500): T {
             try {
               return await attempt;
             } catch (e) {
-              if (i > (isRateLimited(e) ? 5 : 2) || !isTransient(e)) throw e;
-              await new Promise((r) => setTimeout(r, (isRateLimited(e) ? 4 : 1) * delayMs * i));
+              if (!isTransient(e)) throw e;
+              const limited = isRateLimited(e);
+              if (i > (limited ? 5 : 2)) throw e;
+              // A public node's 429 can outlast a short linear retry. Back off for about a minute in total,
+              // with jitter so independent verifiers do not all return at the same instant.
+              const delay = limited ? delayMs * 2 ** (i + 2) * (0.8 + Math.random() * 0.4) : delayMs * i;
+              await new Promise((r) => setTimeout(r, delay));
               attempt = v.apply(target, args);
             }
           }

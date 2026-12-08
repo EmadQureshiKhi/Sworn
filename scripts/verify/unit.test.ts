@@ -117,6 +117,10 @@ test('node queries survive a dropped connection or a rate limit; submissions and
   const busy = withRetries({ async getBlockInfo() { if (limited++ < 2) throw new Error('Received HTTP status code 429'); return 'block'; } }, 1);
   assert.equal(await busy.getBlockInfo(), 'block');
   assert.equal(limited, 3);
+  let sustained = 0;
+  const sustainedBusy = withRetries({ async getBlockInfo() { if (sustained++ < 4) throw new Error('MCP agent_of failed: protocol error: 429 Too Many Requests'); return 'block'; } }, 1);
+  assert.equal(await sustainedBusy.getBlockInfo(), 'block');
+  assert.equal(sustained, 5);
   await assert.rejects(node.sendBlockItem());
   assert.equal(calls.send, 1);
   await assert.rejects(node.getInstanceInfo());

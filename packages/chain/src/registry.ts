@@ -3,12 +3,13 @@
  * Every call passes network "testnet" explicitly: the tool schemas default to mainnet.
  */
 import { CcdAmount, ContractAddress, Energy, Parameter, ReceiveName, Transaction } from '@concordium/web-sdk';
+import { withRetries } from './client.js';
 import { TESTNET } from './network.js';
 import { submitAs, waitFinal, type Final } from './tx.js';
 
 let rpcId = 0;
 
-export async function mcp<T = any>(tool: string, args: Record<string, unknown>): Promise<T> {
+async function mcpOnce<T = any>(tool: string, args: Record<string, unknown>): Promise<T> {
   const res = await fetch(TESTNET.registry.mcp, {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
@@ -34,6 +35,12 @@ export async function mcp<T = any>(tool: string, args: Record<string, unknown>):
   } catch {
     return textPart as T;
   }
+}
+
+const mcpWithRetries = withRetries({ call: mcpOnce });
+
+export async function mcp<T = any>(tool: string, args: Record<string, unknown>): Promise<T> {
+  return mcpWithRetries.call(tool, args);
 }
 
 export interface BuiltCall {
