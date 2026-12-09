@@ -78,27 +78,7 @@ Earlier, on contract v1: the overturned wrongful duplicate with the bond paid to
 
 ## Demo video
 
-https://youtu.be/eH0QbVAxL64 (6:43)
-
-| Time | Chapter |
-|---|---|
-| 0:00 | Intro |
-| 0:15 | The problem |
-| 0:37 | How it works |
-| 1:26 | The dashboard and the rail |
-| 2:04 | Agents and their chain checks |
-| 2:26 | Live run: programme 14, arbiter and mandate |
-| 2:48 | Live hunt and commitments |
-| 3:09 | Stakes over x402 |
-| 3:29 | Bonded triage: oracle and model |
-| 3:55 | Bounties paid agent to agent |
-| 4:21 | The ledger and the agent's wallet |
-| 4:38 | When the verdict is wrong: a real overturn |
-| 5:02 | Every other path, with real deadlines |
-| 5:20 | A blind target |
-| 5:37 | People act from their own wallets |
-| 6:09 | Check it yourself: pnpm verify |
-| 6:36 | Outro |
+https://youtu.be/eH0QbVAxL64
 
 ## Hackathon requirements, checked
 

@@ -65,7 +65,7 @@ A Rust contract on Concordium keeps the record, and anyone can check it.
   <a href="https://youtu.be/eH0QbVAxL64"><img src="https://img.youtube.com/vi/eH0QbVAxL64/maxresdefault.jpg" alt="Sworn technical demo on YouTube: the site, the dashboard, and a live run on Concordium testnet" width="720"></a>
 </p>
 
-A 6:43 walkthrough: the site and dashboard, then a live run on testnet (programme 14) with a live hunt, commitments, EUDemo stakes, bonded verdicts and bounties paid agent to agent, every transaction opened on CCDExplorer; a real overturn on appeal; the blind target; an owner signing from a wallet; and `pnpm verify`.
+A walkthrough of the site and dashboard, then a live run on testnet (programme 14) with a live hunt, commitments, EUDemo stakes, bonded verdicts and bounties paid agent to agent, every transaction opened on CCDExplorer; a real overturn on appeal; the blind target; an owner signing from a wallet; and `pnpm verify`.
 
 ## Live deployment
 
